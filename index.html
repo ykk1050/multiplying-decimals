@@ -2384,6 +2384,19 @@
         .raid-hero-name { color: #fff; font-weight: 800; font-size: 0.9rem; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .raid-content.playing .tower-title { display: none; }
         .raid-hp { color: #f3e6bf; font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+        .raid-charge { color: #e9d8a6; font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; min-height: 1.2em; }
+        .raid-charge.ready { color: #ffe066; text-shadow: 0 0 6px rgba(255, 210, 60, 0.9); }
+        .raid-hero.down .raid-charge { visibility: hidden; }
+        .raid-actions { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; margin: 2px 0 4px; }
+        .raid-act { min-height: 48px; padding: 4px 8px; border-radius: 12px; border: 2px solid #b89139; background: #fffaf0; color: #4e330a;
+            font-family: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; touch-action: manipulation; line-height: 1.15; }
+        .raid-act.on { background: linear-gradient(180deg, #f6d365, #d4a017); color: #3b2506; border-color: #8a6a2b; box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.35); }
+        .raid-act.skill:not(:disabled) { border-color: #7b5cd6; }
+        .raid-act.skill.on { background: linear-gradient(180deg, #b794f4, #7b5cd6); color: #fff; border-color: #553c9a; box-shadow: 0 0 0 3px rgba(123, 92, 214, 0.35); }
+        .raid-act.dodge.on { background: linear-gradient(180deg, #9ae6b4, #38a169); color: #12391f; border-color: #276749; box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.35); }
+        .raid-act:disabled { opacity: 0.45; cursor: default; }
+        .raid-action-desc { font-size: 0.82rem; font-weight: 700; color: #6b5228; min-height: 1.3em; margin-bottom: 2px; }
+        .raid-pick-skill { color: #553c9a !important; font-weight: 700; }
         .raid-boss-bar { position: relative; height: 14px; }
         .raid-boss-bar::after { content: ''; position: absolute; inset: 0; pointer-events: none;
             background: linear-gradient(90deg, transparent calc(33.3% - 1px), #1a0d10 calc(33.3% - 1px), #1a0d10 calc(33.3% + 1px), transparent calc(33.3% + 1px), transparent calc(66.6% - 1px), #1a0d10 calc(66.6% - 1px), #1a0d10 calc(66.6% + 1px), transparent calc(66.6% + 1px)); }
@@ -2730,7 +2743,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.447 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.448 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -2862,7 +2875,9 @@
             </div>
             <ul class="tower-rules raid-rules">
                 <li>용사 3명이 차례로 문제를 풀어요. 용사마다 문제 종류가 달라요.</li>
-                <li>맞히면 공격! 틀리면 마왕 공격이 빨리 와요. 마왕은 맨 앞 용사를 때려요.</li>
+                <li>문제를 풀기 전에 <b>⚔️ 공격 · ✨ 기술 · 💨 회피</b> 중 하나를 골라요. 맞혀야 나가요.</li>
+                <li>공격으로 3번 맞히면 그 용사의 ✨ 기술이 준비돼요. 💨 회피로 맞히면 다음 마왕 공격을 완전히 피해요.</li>
+                <li>틀리면 마왕 공격이 빨리 와요. 마왕은 맨 앞 용사를 때려요.</li>
                 <li>🌟 3문제 연속 정답이면 합동 필살기 (쓰러진 동료도 다시 일어나요)</li>
                 <li>⚠️ 큰 공격은 미리 알려 줘요. 그 차례 문제를 맞히면 막을 수 있어요.</li>
                 <li>아직 사지 않은 용사는 <b>견습</b>(능력 70%)으로 함께 싸워요.</li>
@@ -2877,9 +2892,9 @@
         <div id="raidPlay" style="display: none;">
             <div class="raid-stage">
                 <div class="raid-team">
-                    <div class="raid-hero" id="raidHero0"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div></div>
-                    <div class="raid-hero" id="raidHero1"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div></div>
-                    <div class="raid-hero" id="raidHero2"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div></div>
+                    <div class="raid-hero" id="raidHero0"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div><div class="raid-charge"></div></div>
+                    <div class="raid-hero" id="raidHero1"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div><div class="raid-charge"></div></div>
+                    <div class="raid-hero" id="raidHero2"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div><div class="raid-charge"></div></div>
                 </div>
                 <div class="raid-boss">
                     <div class="raid-avatar boss" id="raidBossAvatar"><img id="raidBossImage" alt="마왕"></div>
@@ -2896,10 +2911,17 @@
                 <button type="button" class="raid-test-btn" onclick="raidTestAction('bossLow')">👹 마왕 체력 1</button>
                 <button type="button" class="raid-test-btn" onclick="raidTestAction('teamLow')">💫 우리 체력 1</button>
                 <button type="button" class="raid-test-btn" onclick="raidTestAction('heal')">❤️ 모두 회복</button>
+                <button type="button" class="raid-test-btn" onclick="raidTestAction('charge')">✨ 기술 충전</button>
                 <span class="raid-test-hint" id="raidTestHint"></span>
             </div>
             <div class="hall-play-grid raid-play-grid">
                 <div>
+                    <div class="raid-actions">
+                        <button type="button" class="raid-act" id="raidActAttack" onclick="setRaidAction('attack')">⚔️ 공격</button>
+                        <button type="button" class="raid-act skill" id="raidActSkill" onclick="setRaidAction('skill')">✨ 기술</button>
+                        <button type="button" class="raid-act dodge" id="raidActDodge" onclick="setRaidAction('dodge')">💨 회피</button>
+                    </div>
+                    <div class="raid-action-desc" id="raidActionDesc"></div>
                     <div class="tower-status"><span id="raidTurn"></span><span id="raidTime"></span></div>
                     <div class="tower-timer"><div class="tower-timer-fill" id="raidTimerFill"></div></div>
                     <div class="tower-problem" id="raidProblem"></div>
@@ -4608,9 +4630,9 @@
         const RAID = {
             dailyRewards: 3,
             stars: [
-                { boss: 1, hp: 560, atk: 27, floor: 6, time: 22, runes: 5, coins: 15, firstCoins: 50, bg: 'images/bg_raid_fire.webp' },
-                { boss: 5, hp: 840, atk: 34, floor: 16, time: 20, runes: 7, coins: 20, firstCoins: 100, bg: 'images/bg_raid_earth.webp' },
-                { boss: 9, hp: 1050, atk: 42, floor: 28, time: 18, runes: 10, coins: 30, firstCoins: 150, bg: 'images/bg_raid_final.webp' }
+                { boss: 1, hp: 600, atk: 27, floor: 6, time: 22, runes: 5, coins: 15, firstCoins: 50, bg: 'images/bg_raid_fire.webp' },
+                { boss: 5, hp: 920, atk: 34, floor: 16, time: 20, runes: 7, coins: 20, firstCoins: 100, bg: 'images/bg_raid_earth.webp' },
+                { boss: 9, hp: 1150, atk: 42, floor: 28, time: 18, runes: 10, coins: 30, firstCoins: 150, bg: 'images/bg_raid_final.webp' }
             ],
             attackEvery: 2,      // 마왕은 2문제마다 공격 (틀리면 1문제 더 빨리)
             bigEvery: 3,         // 3번째 공격마다 큰 공격 (미리 알려 줌)
@@ -4629,6 +4651,17 @@
             comboAttack: 0.2,
             comboGuard: 0.2,
             comboHeal: 0.15,
+            skillCharge: 3,      // 자기 차례에 3번 공격으로 맞히면 기술 준비
+            weakenMult: 0.5,     // 용의 숨결: 다음 마왕 공격 피해 절반
+            // 용사 기술 (공격력 × mult, hits번). 고를 때만 나가고, 틀리면 충전 1칸을 잃음
+            skills: {
+                knight: { name: '🗡️ 룬 검 일섬', mult: 3, fx: 'ex_rune_slash', desc: '공격력 3배 베기' },
+                mage: { name: '❄️ 서리별 폭풍', mult: 2, freeze: 1, fx: 'ex_star_storm', desc: '공격력 2배 + 마왕을 얼려 공격이 1문제 늦어짐' },
+                archer: { name: '🏹 천공의 화살비', mult: 1.2, hits: 3, fx: 'ex_arrow_rain', desc: '공격력 1.2배로 3번 쏘기' },
+                paladin: { name: '☀️ 성스러운 심판', mult: 1.5, heal: 0.2, fx: 'ex_holy_judgment', desc: '공격력 1.5배 + 우리 팀 모두 체력 20% 회복' },
+                ninja: { name: '🌑 그림자 습격', mult: 3, fx: 'ex_shadow_raid', desc: '공격력 3배로 급소 찌르기' },
+                dragon: { name: '🐉 용의 숨결', mult: 2.5, weaken: true, fx: 'ex_dragon_breath', desc: '공격력 2.5배 + 다음 마왕 공격 피해 절반' }
+            },
             combos: [
                 { id: 'knights', name: '🛡️ 기사단', need: ['knight', 'paladin', 'dragon'], effect: 'guard', desc: '받는 피해 −20%' },
                 { id: 'shadow', name: '🌙 그림자 사냥단', need: ['archer', 'ninja', 'mage'], effect: 'attack', desc: '공격력 +20%' },
@@ -4669,7 +4702,8 @@
             const max = Math.round(h.stats.hp * k);
             return {
                 id, name: h.name, image: h.image, fx: h.basicFx || 'ms_strike', apprentice: !owned, q: RAID_QUESTION[id],
-                max, hp: max, atk: Math.round(h.stats.attack * k), def: Math.round(h.stats.defense * k)
+                max, hp: max, atk: Math.round(h.stats.attack * k), def: Math.round(h.stats.defense * k),
+                skill: RAID.skills[id], charge: 0
             };
         }
 
@@ -4746,7 +4780,7 @@
                 const picked = raidTeam.includes(hero.id);
                 return `<button type="button" class="raid-pick${picked ? ' picked' : ''}" onclick="pickRaidHero('${hero.id}')">
                     <img src="${h.image}" alt=""><b>${h.name}${h.apprentice ? ' <em>견습</em>' : ''}</b>
-                    <small>${RAID_ROLE[hero.id]}</small><small>❤️${h.max} ⚔️${h.atk} 🛡️${h.def}</small></button>`;
+                    <small>${RAID_ROLE[hero.id]}</small><small>❤️${h.max} ⚔️${h.atk} 🛡️${h.def}</small><small class="raid-pick-skill">${h.skill.name}: ${h.skill.desc}</small></button>`;
             }).join('');
 
             const active = raidCombos(raidTeam);
@@ -4793,9 +4827,10 @@
                 team: raidTeam.map(id => raidHeroStats(id, owned.includes(id))), combos: raidCombos(raidTeam),
                 boss: S.hp, turn: 0, hero: 0, streak: 0, countdown: RAID.attackEvery, attacks: 0, phase: 0,
                 q: null, limit: 0, deadline: 0, startedAt: 0, timer: null, busy: true, away: false,
-                correct: 0, wrong: 0, downs: 0, log: []
+                correct: 0, wrong: 0, downs: 0, log: [],
+                action: 'attack', dodge: false, weaken: false, skillsUsed: 0, dodged: 0
             };
-            warmFx([raid.stage.special.fx, ...raid.team.map(h => h.fx), ...raid.team.map(h => 'ult_' + h.id)]);
+            warmFx([raid.stage.special.fx, ...raid.team.map(h => h.fx), ...raid.team.map(h => 'ult_' + h.id), ...raid.team.map(h => h.skill.fx)]);
             document.getElementById('raidBossImage').src = raid.stage.image;
             document.querySelector('.raid-stage').style.backgroundImage = `linear-gradient(180deg, rgba(10, 5, 20, 0.2), rgba(10, 5, 20, 0.35) 55%, rgba(10, 5, 20, 0.7)), url('${S.bg}')`;
             document.getElementById('raidBossName').textContent = `${'★'.repeat(star)} ${raidBossName(star)}`;
@@ -4845,11 +4880,13 @@
             const alert = document.getElementById('raidAlert');
             alert.className = 'raid-alert' + (bigCharging ? ' big' : '');
             alert.textContent = bigNow
-                ? `⚠️ 마왕이 ${raid.stage.special.name}을(를) 쏘려고 해요! 이 문제를 맞히면 막아요`
+                ? `⚠️ 마왕이 ${raid.stage.special.name}을(를) 쏘려고 해요! 맞히면 막고, 💨 회피로 맞히면 완전히 피해요`
                 : bigCharging
                     ? `⚠️ 마왕이 ${raid.stage.special.name}을(를) 모으고 있어요 · ${raid.countdown}문제 뒤 (틀리면 더 빨리 와요)`
                     : `👹 마왕 공격까지 ${raid.countdown}문제 (틀리면 더 빨리 와요)`;
             document.getElementById('raidTurn').textContent = `${hero.name} 차례 · ${RAID_ROLE[hero.id]}`;
+            raid.action = 'attack';
+            renderRaidActions();
             document.getElementById('raidProblem').textContent = q.text;
             document.getElementById('raidAnswer').value = '';
             document.getElementById('raidPadArea').style.display = q.input === 'pad' ? 'block' : 'none';
@@ -4884,11 +4921,45 @@
                 el.querySelector('.raid-hero-name').textContent = (i === front ? '🛡️ ' : '') + h.name + (h.apprentice ? ' (견습)' : '');
                 el.querySelector('.hall-bar-fill').style.width = `${Math.max(0, h.hp / h.max) * 100}%`;
                 el.querySelector('.raid-hp').textContent = h.hp > 0 ? `${h.hp} / ${h.max}` : '💫 쓰러짐';
+                const charge = el.querySelector('.raid-charge');
+                charge.textContent = h.charge >= RAID.skillCharge ? '✨ 기술 준비!' : `✨ ${'●'.repeat(h.charge)}${'○'.repeat(RAID.skillCharge - h.charge)}`;
+                charge.classList.toggle('ready', h.charge >= RAID.skillCharge);
             });
             document.getElementById('raidBossBar').style.width = `${Math.max(0, raid.boss / raid.S.hp) * 100}%`;
             document.getElementById('raidBossHp').textContent = `${Math.max(0, raid.boss)} / ${raid.S.hp}${raid.phase ? ` · 😡 공격력 +${Math.round(RAID.phaseAtk * raid.phase * 100)}%` : ''}`;
             const need = RAID.jointEvery - (raid.streak % RAID.jointEvery);
-            document.getElementById('raidStreak').textContent = `🔥 ${raid.streak}연속 · 합동 필살기까지 ${need}문제`;
+            document.getElementById('raidStreak').textContent = `🔥 ${raid.streak}연속 · 합동 필살기까지 ${need}문제` +
+                (raid.dodge ? ' · 💨 다음 마왕 공격 피함' : '') + (raid.weaken ? ' · 🐉 다음 마왕 공격 약함' : '');
+        }
+
+        // 문제를 풀기 전에 행동을 고름: 공격 / 기술(충전되면) / 회피
+        function setRaidAction(kind) {
+            if (!raid || !raid.running || !raid.q || raid.busy) return;
+            const hero = raid.team[raid.hero];
+            if (kind === 'skill' && hero.charge < RAID.skillCharge) return;
+            raid.action = kind;
+            renderRaidActions();
+        }
+
+        function renderRaidActions() {
+            if (!raid) return;
+            const hero = raid.team[raid.hero];
+            const ready = hero.charge >= RAID.skillCharge;
+            const skillBtn = document.getElementById('raidActSkill');
+            skillBtn.textContent = ready ? hero.skill.name : `${hero.skill.name} ${hero.charge}/${RAID.skillCharge}`;
+            skillBtn.disabled = !ready || raid.busy || !raid.q;
+            document.getElementById('raidActAttack').disabled = raid.busy || !raid.q;
+            document.getElementById('raidActDodge').disabled = raid.busy || !raid.q;
+            ['attack', 'skill', 'dodge'].forEach(k => {
+                document.getElementById('raidAct' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', raid.action === k);
+            });
+            const atkMul = hasRaidCombo('attack') ? 1 + RAID.comboAttack : 1;
+            const base = Math.round(hero.atk * (hero.id === 'ninja' ? RAID.ninjaDmg : 1) * atkMul);
+            document.getElementById('raidActionDesc').textContent = raid.action === 'skill'
+                ? `✨ ${hero.skill.desc} · 틀리면 충전 1칸을 잃어요`
+                : raid.action === 'dodge'
+                    ? '💨 맞히면 공격은 못 하지만, 다음 마왕 공격을 완전히 피해요'
+                    : `⚔️ 맞히면 ${base} 피해 + 기술 충전 1칸${ready ? ' (기술이 준비됐어요!)' : ''}`;
         }
 
         function updateRaidTimer() {
@@ -4920,18 +4991,42 @@
             const q = raid.q;
             raid.q = null;
             document.querySelectorAll('#raidChoices .tower-choice').forEach(btn => { btn.disabled = true; });
+            renderRaidActions();
             const hero = raid.team[raid.hero];
             const atkMul = hasRaidCombo('attack') ? 1 + RAID.comboAttack : 1;
             const lines = [];
 
+            const action = raid.action;
+            const qText = `(${q.text.replace(/\n/g, ' ')} → ${q.reveal})`;
             if (ok) {
                 raid.correct++;
                 raid.streak++;
-                const dmg = Math.round(hero.atk * (hero.id === 'ninja' ? RAID.ninjaDmg : 1) * atkMul);
-                raid.boss -= dmg;
-                lines.push(`⭕ ${hero.name}의 공격! ${dmg} 피해`);
-                raidLog(`⭕ ${hero.name} 정답 (${q.text.replace(/\n/g, ' ')} → ${q.reveal}) · 공격 ${dmg}`);
-                playFx(hero.fx, 'raidBoss', { shake: true });
+                if (action === 'skill') {
+                    const s = hero.skill;
+                    const hit = Math.round(hero.atk * s.mult * atkMul);
+                    const dmg = hit * (s.hits || 1);
+                    raid.boss -= dmg;
+                    hero.charge = 0;
+                    raid.skillsUsed++;
+                    let extra = '';
+                    if (s.freeze) { raid.countdown += s.freeze; extra += ' · 마왕이 얼어서 공격이 1문제 늦어짐'; }
+                    if (s.heal) { raid.team.forEach(h => { if (h.hp > 0) h.hp = Math.min(h.max, h.hp + Math.round(h.max * s.heal)); }); extra += ' · 모두 체력 회복'; }
+                    if (s.weaken) { raid.weaken = true; extra += ' · 다음 마왕 공격 약해짐'; }
+                    lines.push(`✨ ${hero.name}의 ${s.name}! ${s.hits ? `${hit} × ${s.hits} = ` : ''}${dmg} 피해${extra}`);
+                    raidLog(`✨ ${hero.name} 기술 ${s.name} ${qText} · ${dmg} 피해${extra}`);
+                    playFx(s.fx, 'raidBoss', { big: true, shake: true });
+                } else if (action === 'dodge') {
+                    raid.dodge = true;
+                    lines.push(`💨 ${hero.name} 회피 자세! 다음 마왕 공격을 피해요`);
+                    raidLog(`💨 ${hero.name} 회피 정답 ${qText} · 다음 마왕 공격 피함`);
+                } else {
+                    const dmg = Math.round(hero.atk * (hero.id === 'ninja' ? RAID.ninjaDmg : 1) * atkMul);
+                    raid.boss -= dmg;
+                    hero.charge = Math.min(RAID.skillCharge, hero.charge + 1);
+                    lines.push(`⭕ ${hero.name}의 공격! ${dmg} 피해${hero.charge >= RAID.skillCharge ? ' · ✨ 기술 준비!' : ''}`);
+                    raidLog(`⭕ ${hero.name} 정답 ${qText} · 공격 ${dmg} · 기술 충전 ${hero.charge}/${RAID.skillCharge}`);
+                    playFx(hero.fx, 'raidBoss', { shake: true });
+                }
                 if (raid.streak % RAID.jointEvery === 0) {
                     const revived = [];
                     raid.team.forEach(h => {
@@ -4943,14 +5038,15 @@
                     const extra = (revived.length ? ` · ${revived.join(', ')} 다시 일어남!` : '') + (hasRaidCombo('heal') ? ' · 모두 체력 회복' : '');
                     lines.push(`🌟 ${RAID.jointEvery}연속 정답! 합동 필살기 ${joint} 피해${extra}`);
                     raidLog(`🌟 합동 필살기 ${joint}${extra}`);
-                    setTimeout(() => { if (raid) playFx('ult_' + hero.id, 'raidBoss', { big: true, shake: true }); }, 450);
+                    setTimeout(() => { if (raid) playFx('ult_' + hero.id, 'raidBoss', { big: true, shake: true }); }, action === 'skill' ? 1200 : 450);
                 }
             } else {
                 raid.wrong++;
                 raid.streak = 0;
                 raid.countdown--;   // 틀리면 마왕이 한 걸음 더 빨리 옴
                 if (!RAID_TEST) noteTowerProblem(q);   // 노력의 전당 복습 문제로 저장
-                lines.push(`${message || '❌ 틀렸어요!'} 정답: ${q.reveal}`);
+                if (action === 'skill' && hero.charge > 0) hero.charge--;
+                lines.push(`${message || '❌ 틀렸어요!'} 정답: ${q.reveal}${action === 'skill' ? ' · 기술 실패 (충전 1칸 잃음)' : ''}`);
                 raidLog(`${message || '❌'} ${hero.name} (${q.text.replace(/\n/g, ' ')} → 정답 ${q.reveal}) · 마왕이 더 빨리 다가옴`);
             }
 
@@ -4985,7 +5081,18 @@
             raid.attacks++;
             raid.countdown = RAID.attackEvery;
             const big = raid.attacks % RAID.bigEvery === 0;
-            const atk = raid.S.atk * (1 + RAID.phaseAtk * raid.phase);
+            const attackName = big ? raid.stage.special.name : '마왕 공격';
+            if (raid.dodge) {
+                raid.dodge = false;
+                raid.weaken = false;
+                raid.dodged++;
+                lines.push(`💨 ${attackName}을(를) 모두 피했어요!`);
+                raidLog(`💨 ${attackName} → 회피로 피해 없음`);
+                return;
+            }
+            const weak = raid.weaken;
+            raid.weaken = false;
+            const atk = raid.S.atk * (1 + RAID.phaseAtk * raid.phase) * (weak ? RAID.weakenMult : 1);
             const raw = big ? atk * RAID.bigMult : atk;
             const front = raidFrontIndex();
             const targets = big ? raid.team.map((h, i) => i).filter(i => raid.team[i].hp > 0) : [front];
@@ -5000,7 +5107,7 @@
                 h.hp = Math.max(0, h.hp - d);
                 if (h.hp <= 0) raid.downs++;
                 parts.push(`${h.name} −${d}${h.hp <= 0 ? ' 💫' : ''}`);
-                raidLog(`${big ? raid.stage.special.name : '👹 마왕 공격'} → ${h.name}: 공격력 ${Math.round(raw)} − 방어력 ${h.def} = ${base}` +
+                raidLog(`${big ? raid.stage.special.name : '👹 마왕 공격'}${weak ? '(용의 숨결로 약해짐)' : ''} → ${h.name}: 공격력 ${Math.round(raw)} − 방어력 ${h.def} = ${base}` +
                     `${big && guarded ? ' → 막아서 1/4' : ''}${hurtMul < 1 ? ' → 기사단 −20%' : ''} = 피해 ${d}${h.hp <= 0 ? ' · 쓰러짐' : ` · 남은 체력 ${h.hp}`}`);
                 setTimeout(() => { if (raid) playFx(big ? raid.stage.special.fx : 'ms_strike', `raidHero${i}`, { shake: true }); }, 600);
             });
@@ -5105,6 +5212,11 @@
                 raid.countdown = 1;
                 if (raid.q && !raid.busy) { raid.turn = raid.hero; raid.q = null; clearInterval(raid.timer); raidNextTurn(); }
                 hint.textContent = '🧪 이번 문제가 큰 공격을 막는 문제예요. 맞히면 막고, 틀리면 크게 맞아요.';
+            }
+            if (kind === 'charge') {
+                raid.team.forEach(h => { h.charge = RAID.skillCharge; });
+                if (raid.q && !raid.busy) renderRaidActions();
+                hint.textContent = '🧪 세 용사 모두 기술이 준비됐어요. ✨ 버튼을 눌러 보세요.';
             }
             if (kind === 'heal') {
                 raid.team.forEach(h => { h.hp = h.max; });
@@ -5911,7 +6023,7 @@
             startProblemClock, noteWrongProblem, openHall, closeHall, startHall, submitHallAnswer,
             initCollection, noteVictory, noteGameOver, openCollection, closeCollection, openTitlePicker, closeTitlePicker, getEquippedTitleName, evolvePet, runEvolvedPetAttack,
             openRaid, closeRaid, backToRaidSetup, pickRaidHero, unpickRaidHero, setRaidStar, startRaid, submitRaidAnswer,
-            toggleRaidTestOwned, raidTestAction
+            toggleRaidTestOwned, raidTestAction, setRaidAction
         };
         })();
 
@@ -5929,7 +6041,7 @@
             startProblemClock, noteWrongProblem, openHall, closeHall, startHall, submitHallAnswer,
             initCollection, noteVictory, noteGameOver, openCollection, closeCollection, openTitlePicker, closeTitlePicker, getEquippedTitleName, evolvePet, runEvolvedPetAttack,
             openRaid, closeRaid, backToRaidSetup, pickRaidHero, unpickRaidHero, setRaidStar, startRaid, submitRaidAnswer,
-            toggleRaidTestOwned, raidTestAction
+            toggleRaidTestOwned, raidTestAction, setRaidAction
         } = GameContent;
 
         // 용사 캐릭터: 상점에서 구매 후 선택 (구매 기록은 게임오버 후에도 유지)
