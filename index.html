@@ -2716,7 +2716,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.441 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.442 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -4794,6 +4794,7 @@
             const bigNow = bigCharging && raid.countdown === 1;
             let limit = raid.S.time * (hero.id === 'ninja' ? RAID.ninjaTime : 1);
             if (bigNow && hasRaidCombo('bigTime')) limit += RAID.bigTimeBonus;
+            if (raid.carry != null) { limit = Math.max(5, Math.min(limit, raid.carry)); raid.carry = null; }   // 화면을 내리기 전 남은 시간 (최소 5초)
             raid.limit = Math.round(limit);
             raid.startedAt = Date.now();
             raid.deadline = raid.startedAt + raid.limit * 1000;
@@ -5019,6 +5020,7 @@
         document.addEventListener('visibilitychange', () => {
             if (!raid || !raid.running) return;
             if (document.visibilityState === 'hidden') {
+                if (raid.q && !raid.busy) raid.carry = Math.max(0, (raid.deadline - Date.now()) / 1000);
                 raid.away = true;
                 clearInterval(raid.timer);
                 raid.timer = null;
