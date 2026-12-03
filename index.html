@@ -2380,6 +2380,33 @@
         .raid-avatar.boss { width: var(--raid-boss-size); height: var(--raid-boss-size); }
         .raid-avatar.boss img { border-color: #e2475b; box-shadow: 0 0 18px rgba(226, 71, 91, 0.7); }
         .raid-avatar.shake { animation: avatarShake 0.45s ease-in-out; }
+        .raid-hero, .raid-boss { position: relative; }
+        /* 카드에 z-index를 주면 효과 영상이 검은 네모로 보이므로 그림에만 준다 */
+        .raid-avatar img { position: relative; }
+        .raid-hero.lunging .raid-avatar img, .raid-boss.lunging .raid-avatar img { z-index: 6; }
+        .raid-hero.casting .raid-avatar img { border-color: #d6bcfa; box-shadow: 0 0 22px 6px rgba(159, 122, 234, 0.95); }
+        .raid-boss.charging .raid-avatar img { box-shadow: 0 0 30px 10px rgba(255, 60, 60, 0.95); }
+        .raid-team.evade .raid-hero:not(.down) .raid-avatar img { border-color: #9ae6b4; box-shadow: 0 0 14px 3px rgba(104, 211, 145, 0.9); }
+        .raid-pop { position: absolute; left: 50%; top: 18%; z-index: 20; pointer-events: none; white-space: nowrap;
+            font-family: 'Black Han Sans', sans-serif; font-size: clamp(1.2rem, 2.6vw, 2.2rem); color: #fff6d5;
+            -webkit-text-stroke: 1.5px #3b2506; text-shadow: 0 3px 0 #3b2506, 0 0 12px rgba(0, 0, 0, 0.6);
+            animation: raidPop 1.1s ease-out forwards; }
+        .raid-pop.skill { color: #e9d8fd; font-size: clamp(1.5rem, 3.4vw, 2.8rem); -webkit-text-stroke-color: #44337a; text-shadow: 0 3px 0 #44337a, 0 0 16px rgba(159, 122, 234, 0.9); }
+        .raid-pop.joint { color: #ffe066; font-size: clamp(1.7rem, 3.8vw, 3.1rem); }
+        .raid-pop.hurt { color: #ff8a8a; -webkit-text-stroke-color: #63171b; text-shadow: 0 3px 0 #63171b; }
+        .raid-pop.guard { color: #bee3f8; -webkit-text-stroke-color: #1a365d; text-shadow: 0 3px 0 #1a365d; }
+        .raid-pop.heal { color: #9ae6b4; -webkit-text-stroke-color: #1c4532; text-shadow: 0 3px 0 #1c4532; }
+        .raid-pop.dodge { color: #c6f6d5; font-size: clamp(0.95rem, 1.8vw, 1.4rem); -webkit-text-stroke-color: #1c4532; text-shadow: 0 2px 0 #1c4532; }
+        .raid-pop.info { color: #bee3f8; font-size: clamp(0.95rem, 1.8vw, 1.4rem); top: 40%; -webkit-text-stroke-color: #1a365d; text-shadow: 0 2px 0 #1a365d; }
+        .raid-pop.miss { color: #fed7d7; font-size: clamp(1rem, 2vw, 1.5rem); -webkit-text-stroke-color: #63171b; text-shadow: 0 2px 0 #63171b; }
+        @keyframes raidPop {
+            0% { transform: translate(-50%, 10px) scale(0.5); opacity: 0; }
+            15% { transform: translate(-50%, -6px) scale(1.25); opacity: 1; }
+            30% { transform: translate(-50%, -10px) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -54px) scale(1); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { .raid-pop { animation: raidPopFade 1.1s linear forwards; } }
+        @keyframes raidPopFade { 0%, 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
         .raid-boss { width: 34%; max-width: calc(var(--raid-boss-size) + 140px); text-align: center; }
         .raid-hero-name { color: #fff; font-weight: 800; font-size: 0.9rem; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .raid-content.playing .tower-title { display: none; }
@@ -2743,7 +2770,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.448 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.449 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -4832,6 +4859,7 @@
             };
             warmFx([raid.stage.special.fx, ...raid.team.map(h => h.fx), ...raid.team.map(h => 'ult_' + h.id), ...raid.team.map(h => h.skill.fx)]);
             document.getElementById('raidBossImage').src = raid.stage.image;
+            document.getElementById('raidBossImage').style.opacity = '';
             document.querySelector('.raid-stage').style.backgroundImage = `linear-gradient(180deg, rgba(10, 5, 20, 0.2), rgba(10, 5, 20, 0.35) 55%, rgba(10, 5, 20, 0.7)), url('${S.bg}')`;
             document.getElementById('raidBossName').textContent = `${'★'.repeat(star)} ${raidBossName(star)}`;
             document.getElementById('raidFeedback').textContent = RAID_TEST ? '🧪 시험 모드예요. 위의 초록 시험 버튼을 써 보세요.' : rewarded ? '' : '오늘 보상은 모두 받았어요. 이번 판은 연습이에요.';
@@ -4911,12 +4939,14 @@
             updateRaidTimer();
         }
 
-        function renderRaidStage() {
+        function renderRaidStage(view) {
             if (!raid) return;
             const front = raidFrontIndex();
-            raid.team.forEach((h, i) => {
+            raid.team.forEach((real, i) => {
+                const h = view && view.teamHp ? { ...real, hp: view.teamHp[i] } : real;
                 const el = document.getElementById(`raidHero${i}`);
-                el.className = 'raid-hero' + (h.hp <= 0 ? ' down' : '') + (i === raid.hero && raid.running ? ' active' : '');
+                el.className = 'raid-hero' + (h.hp <= 0 ? ' down' : '') + (i === raid.hero && raid.running ? ' active' : '') +
+                    (el.classList.contains('lunging') ? ' lunging' : '') + (el.classList.contains('casting') ? ' casting' : '');
                 el.querySelector('img').src = h.image;
                 el.querySelector('.raid-hero-name').textContent = (i === front ? '🛡️ ' : '') + h.name + (h.apprentice ? ' (견습)' : '');
                 el.querySelector('.hall-bar-fill').style.width = `${Math.max(0, h.hp / h.max) * 100}%`;
@@ -4925,8 +4955,10 @@
                 charge.textContent = h.charge >= RAID.skillCharge ? '✨ 기술 준비!' : `✨ ${'●'.repeat(h.charge)}${'○'.repeat(RAID.skillCharge - h.charge)}`;
                 charge.classList.toggle('ready', h.charge >= RAID.skillCharge);
             });
-            document.getElementById('raidBossBar').style.width = `${Math.max(0, raid.boss / raid.S.hp) * 100}%`;
-            document.getElementById('raidBossHp').textContent = `${Math.max(0, raid.boss)} / ${raid.S.hp}${raid.phase ? ` · 😡 공격력 +${Math.round(RAID.phaseAtk * raid.phase * 100)}%` : ''}`;
+            const bossHp = view && view.boss != null ? view.boss : raid.boss;
+            document.querySelector('#raidPlay .raid-team').classList.toggle('evade', !!raid.dodge);
+            document.getElementById('raidBossBar').style.width = `${Math.max(0, bossHp / raid.S.hp) * 100}%`;
+            document.getElementById('raidBossHp').textContent = `${Math.max(0, bossHp)} / ${raid.S.hp}${raid.phase ? ` · 😡 공격력 +${Math.round(RAID.phaseAtk * raid.phase * 100)}%` : ''}`;
             const need = RAID.jointEvery - (raid.streak % RAID.jointEvery);
             document.getElementById('raidStreak').textContent = `🔥 ${raid.streak}연속 · 합동 필살기까지 ${need}문제` +
                 (raid.dodge ? ' · 💨 다음 마왕 공격 피함' : '') + (raid.weaken ? ' · 🐉 다음 마왕 공격 약함' : '');
@@ -4984,6 +5016,164 @@
             raidAnswered(i === raid.q.answer);
         }
 
+        // ----- 움직임 연출: 준비 → 돌진 → 멈춤(타격) → 돌아오기. transform만 움직여 패드에서도 가볍게 -----
+        const RAID_MOTION = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function raidAvatarEl(who) {
+            return who === 'boss' ? document.getElementById('raidBossAvatar') : document.querySelector(`#raidHero${who} .raid-avatar`);
+        }
+
+        function raidMover(who) {
+            const el = raidAvatarEl(who);
+            return el && el.querySelector('img');
+        }
+
+        function raidAnim(el, frames, ms, easing) {
+            if (!el || !RAID_MOTION || !el.animate) return;
+            try { el.animate(frames, { duration: ms, easing: easing || 'linear' }); } catch (e) {}
+        }
+
+        // 용사 그림에서 마왕 그림까지 가로 거리
+        function raidGap(i) {
+            const a = raidAvatarEl(i), b = raidAvatarEl('boss');
+            if (!a || !b) return 120;
+            const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+            return Math.max(40, (rb.left + rb.width / 2) - (ra.left + ra.width / 2));
+        }
+
+        // 숫자·글자가 튀어 오름 (피해, 회복, 회피)
+        function raidPop(who, text, cls, delay) {
+            const token = raid;
+            setTimeout(() => {
+                if (raid !== token) return;
+                const host = who === 'boss' ? document.querySelector('#raidPlay .raid-boss') : document.getElementById(`raidHero${who}`);
+                if (!host) return;
+                const pop = document.createElement('span');
+                pop.className = 'raid-pop ' + (cls || '');
+                pop.textContent = text;
+                host.appendChild(pop);
+                setTimeout(() => pop.remove(), 1200);
+            }, delay || 0);
+        }
+
+        function raidFlash(who, color) {
+            raidAnim(raidMover(who), [
+                { filter: 'brightness(1)' },
+                { filter: color === 'red' ? 'brightness(1.6) sepia(1) saturate(5) hue-rotate(-40deg)' : color === 'blue' ? 'brightness(1.4) sepia(1) saturate(4) hue-rotate(170deg)' : color === 'green' ? 'brightness(1.4) sepia(1) saturate(4) hue-rotate(70deg)' : 'brightness(2.3) saturate(0.3)', offset: 0.15 },
+                { filter: 'brightness(1)' }
+            ], color === 'blue' ? 700 : 280);
+        }
+
+        function raidStageShake(power) {
+            const k = power > 1 ? 7 : 4;
+            raidAnim(document.querySelector('#raidPlay .raid-stage'), [
+                { transform: 'translate(0, 0)' }, { transform: `translate(${-k}px, 2px)`, offset: 0.2 }, { transform: `translate(${k}px, -2px)`, offset: 0.45 },
+                { transform: `translate(${-k / 2}px, 1px)`, offset: 0.7 }, { transform: 'translate(0, 0)' }
+            ], 320);
+        }
+
+        // 용사 공격 동작. 맞는 순간(ms)을 돌려줌
+        function raidHeroLunge(i, kind) {
+            const el = raidMover(i);
+            const card = document.getElementById(`raidHero${i}`);
+            const skill = kind === 'skill';
+            const total = skill ? 950 : kind === 'joint' ? 700 : 620;
+            const hit = skill ? 0.5 : 0.4;
+            if (!el || !RAID_MOTION) return Math.round(total * hit);
+            const dx = Math.round(raidGap(i) * (skill ? 0.5 : kind === 'joint' ? 0.45 : 0.36));
+            const up = skill ? -18 : -6;
+            card.classList.add('lunging');
+            if (skill) card.classList.add('casting');
+            raidAnim(el, [
+                { transform: 'translate(0, 0) scale(1, 1) rotate(0)', offset: 0, easing: 'ease-out' },
+                { transform: `translate(-14px, ${up}px) scale(${skill ? 1.14 : 0.92}, ${skill ? 1.14 : 1.08}) rotate(-5deg)`, offset: skill ? 0.38 : 0.22, easing: 'ease-in' },
+                { transform: `translate(${dx}px, ${Math.round(up / 2)}px) scale(1.1, 0.92) rotate(7deg)`, offset: hit },
+                { transform: `translate(${dx}px, ${Math.round(up / 2)}px) scale(1.1, 0.92) rotate(7deg)`, offset: hit + 0.15, easing: 'ease-out' },
+                { transform: 'translate(0, 0) scale(1, 1) rotate(0)', offset: 1 }
+            ], total);
+            setTimeout(() => card.classList.remove('lunging', 'casting'), total + 30);
+            return Math.round(total * hit);
+        }
+
+        // 마왕이 맞음: 하얗게 번쩍 + 뒤로 밀림 (+ 세면 화면 흔들림)
+        function raidBossHit(power) {
+            const el = raidMover('boss');
+            const k = power > 1 ? 24 : 12;
+            raidAnim(el, [
+                { transform: 'translate(0, 0) rotate(0)' }, { transform: `translate(${k}px, -3px) rotate(${power > 1 ? 4 : 2}deg)`, offset: 0.18 },
+                { transform: `translate(${Math.round(-k * 0.35)}px, 0) rotate(-1deg)`, offset: 0.55 }, { transform: `translate(${Math.round(k * 0.15)}px, 0)`, offset: 0.8 },
+                { transform: 'translate(0, 0) rotate(0)' }
+            ], power > 1 ? 540 : 380, 'ease-out');
+            raidFlash('boss', 'white');
+            if (power > 1) raidStageShake(power);
+        }
+
+        // 회피: 뒤로 폴짝 물러났다가 돌아옴
+        function raidHeroHop(i, far) {
+            raidAnim(raidMover(i), [
+                { transform: 'translate(0, 0) rotate(0)', easing: 'ease-out' },
+                { transform: `translate(${far ? -26 : -18}px, ${far ? -30 : -20}px) rotate(-9deg)`, offset: 0.35, easing: 'ease-in' },
+                { transform: 'translate(0, 0) rotate(0)', offset: 0.75 },
+                { transform: 'translate(0, 0) scale(1.06, 0.94)', offset: 0.87 },
+                { transform: 'translate(0, 0) scale(1, 1)' }
+            ], far ? 560 : 480);
+        }
+
+        // 맞은 용사: 빨갛게 번쩍 + 왼쪽으로 밀림. 쓰러지면 옆으로 기울며 주저앉음
+        function raidHeroHurt(i, down) {
+            const el = raidMover(i);
+            raidFlash(i, 'red');
+            raidAnim(el, down ? [
+                { transform: 'translate(0, 0) rotate(0)' }, { transform: 'translate(-16px, -4px) rotate(-8deg)', offset: 0.25 },
+                { transform: 'translate(-6px, 10px) rotate(-14deg) scale(0.94)', offset: 0.7 }, { transform: 'translate(0, 0) rotate(0)' }
+            ] : [
+                { transform: 'translate(0, 0) rotate(0)' }, { transform: 'translate(-14px, 0) rotate(-5deg)', offset: 0.2 },
+                { transform: 'translate(5px, 0) rotate(2deg)', offset: 0.55 }, { transform: 'translate(-2px, 0)', offset: 0.8 }, { transform: 'translate(0, 0) rotate(0)' }
+            ], down ? 700 : 420, 'ease-out');
+        }
+
+        // 틀렸을 때: 움찔하며 고개를 숙임
+        function raidHeroFlinch(i) {
+            raidAnim(raidMover(i), [
+                { transform: 'translate(0, 0) rotate(0)' }, { transform: 'translate(-4px, 6px) rotate(-4deg) scale(0.97)', offset: 0.3 },
+                { transform: 'translate(3px, 3px) rotate(3deg)', offset: 0.6 }, { transform: 'translate(0, 0) rotate(0)' }
+            ], 460, 'ease-out');
+        }
+
+        // 마왕 공격 동작. 맞는 순간(ms)을 돌려줌
+        function raidBossLunge(big, targetIndex) {
+            const total = big ? 1050 : 720;
+            const hit = big ? 0.58 : 0.5;
+            const el = raidMover('boss');
+            if (!el || !RAID_MOTION) return Math.round(total * hit);
+            const dx = -Math.round(raidGap(targetIndex >= 0 ? targetIndex : 0) * (big ? 0.28 : 0.22));
+            const box = document.querySelector('#raidPlay .raid-boss');
+            box.classList.add('lunging');
+            if (big) box.classList.add('charging');
+            raidAnim(el, [
+                { transform: 'translate(0, 0) scale(1) rotate(0)', easing: 'ease-out' },
+                { transform: `translate(16px, ${big ? -10 : -4}px) scale(${big ? 1.1 : 1.04}) rotate(4deg)`, offset: big ? 0.42 : 0.3, easing: 'ease-in' },
+                { transform: `translate(${dx}px, 2px) scale(1.04, 0.96) rotate(-6deg)`, offset: hit },
+                { transform: `translate(${dx}px, 2px) scale(1.04, 0.96) rotate(-6deg)`, offset: hit + 0.12, easing: 'ease-out' },
+                { transform: 'translate(0, 0) scale(1) rotate(0)' }
+            ], total);
+            setTimeout(() => box.classList.remove('lunging', 'charging'), total + 30);
+            return Math.round(total * hit);
+        }
+
+        // 마왕이 쓰러짐: 번쩍이며 흔들리다 연기처럼 사라짐
+        function raidBossDefeat() {
+            const el = raidMover('boss');
+            raidStageShake(2);
+            raidAnim(el, [
+                { transform: 'translate(0, 0) scale(1)', opacity: 1 }, { transform: 'translate(-6px, 0) scale(1.04)', opacity: 1, offset: 0.15 },
+                { transform: 'translate(6px, 0) scale(1.02)', opacity: 1, offset: 0.3 }, { transform: 'translate(-4px, 0) scale(1.06)', opacity: 1, offset: 0.45 },
+                { transform: 'translate(0, -10px) scale(1.25)', opacity: 0, offset: 1 }
+            ], 1100, 'ease-in');
+            raidAnim(el, [{ filter: 'brightness(1)' }, { filter: 'brightness(3) saturate(0)' }], 1100);
+            if (RAID_MOTION && el) setTimeout(() => { el.style.opacity = '0'; }, 1080);
+        }
+
         function raidAnswered(ok, message) {
             raid.busy = true;
             clearInterval(raid.timer);
@@ -4992,9 +5182,14 @@
             raid.q = null;
             document.querySelectorAll('#raidChoices .tower-choice').forEach(btn => { btn.disabled = true; });
             renderRaidActions();
-            const hero = raid.team[raid.hero];
+            const token = raid;
+            const later = (fn, ms) => setTimeout(() => { if (raid === token) fn(); }, ms);
+            const heroIdx = raid.hero;
+            const hero = raid.team[heroIdx];
             const atkMul = hasRaidCombo('attack') ? 1 + RAID.comboAttack : 1;
             const lines = [];
+            const shown = { teamHp: raid.team.map(h => h.hp), boss: raid.boss };   // 아직 화면에 보이는 값 (맞는 순간에 바뀜)
+            let t = 0;   // 연출 시간표 (ms)
 
             const action = raid.action;
             const qText = `(${q.text.replace(/\n/g, ' ')} → ${q.reveal})`;
@@ -5010,35 +5205,82 @@
                     raid.skillsUsed++;
                     let extra = '';
                     if (s.freeze) { raid.countdown += s.freeze; extra += ' · 마왕이 얼어서 공격이 1문제 늦어짐'; }
-                    if (s.heal) { raid.team.forEach(h => { if (h.hp > 0) h.hp = Math.min(h.max, h.hp + Math.round(h.max * s.heal)); }); extra += ' · 모두 체력 회복'; }
+                    const healed = [];
+                    if (s.heal) { raid.team.forEach((h, i) => { if (h.hp > 0) { const before = h.hp; h.hp = Math.min(h.max, h.hp + Math.round(h.max * s.heal)); healed.push([i, h.hp - before]); } }); extra += ' · 모두 체력 회복'; }
                     if (s.weaken) { raid.weaken = true; extra += ' · 다음 마왕 공격 약해짐'; }
                     lines.push(`✨ ${hero.name}의 ${s.name}! ${s.hits ? `${hit} × ${s.hits} = ` : ''}${dmg} 피해${extra}`);
                     raidLog(`✨ ${hero.name} 기술 ${s.name} ${qText} · ${dmg} 피해${extra}`);
-                    playFx(s.fx, 'raidBoss', { big: true, shake: true });
+                    const impact = raidHeroLunge(heroIdx, 'skill');
+                    const bossAfter = raid.boss;
+                    later(() => {
+                        playFx(s.fx, 'raidBoss', { big: true });
+                        const hits = s.hits || 1;
+                        for (let k = 0; k < hits; k++) {
+                            later(() => { raidBossHit(2); raidPop('boss', `-${hit}`, 'skill'); }, k * 200);
+                        }
+                        if (s.freeze) { raidFlash('boss', 'blue'); raidPop('boss', '❄️ 얼음!', 'info', 260); }
+                        if (s.weaken) raidPop('boss', '🔥 약해짐', 'info', 260);
+                        healed.forEach(([i, v]) => { raidFlash(i, 'green'); raidPop(i, `+${v}`, 'heal', 120); });
+                        shown.boss = bossAfter;
+                        if (s.heal) shown.teamHp = raid.team.map((h, i) => (healed.find(x => x[0] === i) ? h.hp : shown.teamHp[i]));
+                        renderRaidStage(shown);
+                    }, impact);
+                    t = impact + (s.hits ? 2 * 200 : 0) + 250;
                 } else if (action === 'dodge') {
                     raid.dodge = true;
                     lines.push(`💨 ${hero.name} 회피 자세! 다음 마왕 공격을 피해요`);
                     raidLog(`💨 ${hero.name} 회피 정답 ${qText} · 다음 마왕 공격 피함`);
+                    raidHeroHop(heroIdx, false);
+                    raidPop(heroIdx, '💨 회피 자세', 'dodge', 120);
+                    later(() => renderRaidStage(shown), 200);
+                    t = 450;
                 } else {
                     const dmg = Math.round(hero.atk * (hero.id === 'ninja' ? RAID.ninjaDmg : 1) * atkMul);
                     raid.boss -= dmg;
                     hero.charge = Math.min(RAID.skillCharge, hero.charge + 1);
                     lines.push(`⭕ ${hero.name}의 공격! ${dmg} 피해${hero.charge >= RAID.skillCharge ? ' · ✨ 기술 준비!' : ''}`);
                     raidLog(`⭕ ${hero.name} 정답 ${qText} · 공격 ${dmg} · 기술 충전 ${hero.charge}/${RAID.skillCharge}`);
-                    playFx(hero.fx, 'raidBoss', { shake: true });
+                    const impact = raidHeroLunge(heroIdx, 'attack');
+                    const bossAfter = raid.boss;
+                    later(() => {
+                        playFx(hero.fx, 'raidBoss', {});
+                        raidBossHit(1);
+                        raidPop('boss', `-${dmg}`, '');
+                        shown.boss = bossAfter;
+                        renderRaidStage(shown);
+                    }, impact);
+                    t = impact + 250;
                 }
                 if (raid.streak % RAID.jointEvery === 0) {
                     const revived = [];
-                    raid.team.forEach(h => {
-                        if (h.hp <= 0) { h.hp = Math.max(1, Math.round(h.max * RAID.reviveRatio)); revived.push(h.name); }
+                    raid.team.forEach((h, i) => {
+                        if (h.hp <= 0) { h.hp = Math.max(1, Math.round(h.max * RAID.reviveRatio)); revived.push(i); }
                     });
                     if (hasRaidCombo('heal')) raid.team.forEach(h => { if (h.hp > 0) h.hp = Math.min(h.max, h.hp + Math.round(h.max * RAID.comboHeal)); });
                     const joint = Math.round(raid.team.filter(h => h.hp > 0).reduce((sum, h) => sum + h.atk, 0) * RAID.jointMult * atkMul);
                     raid.boss -= joint;
-                    const extra = (revived.length ? ` · ${revived.join(', ')} 다시 일어남!` : '') + (hasRaidCombo('heal') ? ' · 모두 체력 회복' : '');
+                    const extra = (revived.length ? ` · ${revived.map(i => raid.team[i].name).join(', ')} 다시 일어남!` : '') + (hasRaidCombo('heal') ? ' · 모두 체력 회복' : '');
                     lines.push(`🌟 ${RAID.jointEvery}연속 정답! 합동 필살기 ${joint} 피해${extra}`);
                     raidLog(`🌟 합동 필살기 ${joint}${extra}`);
-                    setTimeout(() => { if (raid) playFx('ult_' + hero.id, 'raidBoss', { big: true, shake: true }); }, action === 'skill' ? 1200 : 450);
+                    const start = t + 150;
+                    const teamAfter = raid.team.map(h => h.hp);
+                    const bossAfter = raid.boss;
+                    later(() => {
+                        shown.teamHp = teamAfter.slice();
+                        renderRaidStage(shown);
+                        revived.forEach(i => raidPop(i, '✨ 부활!', 'heal'));
+                        raid.team.forEach((h, i) => {
+                            if (h.hp > 0) later(() => raidHeroLunge(i, 'joint'), i * 80);
+                        });
+                        later(() => {
+                            playFx('ult_' + hero.id, 'raidBoss', { big: true });
+                            raidBossHit(2);
+                            raidPop('boss', `-${joint}`, 'joint');
+                            shown.boss = bossAfter;
+                            renderRaidStage(shown);
+                        }, 160 + 280);
+                    }, start);
+                    t = start + 160 + 280 + 600;
                 }
             } else {
                 raid.wrong++;
@@ -5048,6 +5290,10 @@
                 if (action === 'skill' && hero.charge > 0) hero.charge--;
                 lines.push(`${message || '❌ 틀렸어요!'} 정답: ${q.reveal}${action === 'skill' ? ' · 기술 실패 (충전 1칸 잃음)' : ''}`);
                 raidLog(`${message || '❌'} ${hero.name} (${q.text.replace(/\n/g, ' ')} → 정답 ${q.reveal}) · 마왕이 더 빨리 다가옴`);
+                raidHeroFlinch(heroIdx);
+                raidPop(heroIdx, action === 'skill' ? '✨ 실패' : '✖', 'miss', 60);
+                renderRaidStage(shown);
+                t = 500;
             }
 
             raid.boss = Math.max(0, raid.boss);
@@ -5057,26 +5303,50 @@
                 lines.push(`😡 마왕이 화났어요! 공격력 +${Math.round(RAID.phaseAtk * phase * 100)}%`);
                 raidLog(`😡 마왕 체력 ${3 - phase}줄 남음 · 공격력 +${Math.round(RAID.phaseAtk * phase * 100)}%`);
             }
+            document.getElementById('raidFeedback').textContent = lines.join(' ');
 
             if (raid.boss <= 0) {
                 lines.push('🎉 마왕을 쓰러뜨렸어요!');
                 document.getElementById('raidFeedback').textContent = lines.join(' ');
-                renderRaidStage();
-                raidLater(() => finishRaid(true), 1600);
+                later(() => { renderRaidStage(); raidBossDefeat(); }, t);
+                raidLater(() => finishRaid(true), t + 1400);
                 return;
             }
 
             raid.countdown--;
-            if (raid.countdown <= 0) raidBossAttack(ok, lines);
-            document.getElementById('raidFeedback').textContent = lines.join(' ');
-            renderRaidStage();
+            let wait = Math.max(t + 500, ok ? 1400 : 2400);
+            if (raid.countdown <= 0) {
+                const hits = raidBossAttack(ok, lines);
+                document.getElementById('raidFeedback').textContent = lines.join(' ');
+                const start = Math.max(t, ok ? 250 : 350);
+                later(() => {
+                    const target = hits.targets.length ? hits.targets[0].i : raidFrontIndex();
+                    const impact = raidBossLunge(hits.big, target);
+                    later(() => {
+                        if (hits.dodged) {
+                            raid.team.forEach((h, i) => { if (h.hp > 0) { raidHeroHop(i, true); raidPop(i, '💨 회피!', 'dodge'); } });
+                        }
+                        hits.targets.forEach(x => {
+                            playFx(hits.big ? raid.stage.special.fx : 'ms_strike', `raidHero${x.i}`, {});
+                            raidHeroHurt(x.i, x.down);
+                            raidPop(x.i, `${x.guarded ? '🛡️' : ''}-${x.d}`, x.guarded ? 'guard' : 'hurt');
+                        });
+                        if (hits.big && !hits.dodged) raidStageShake(2);
+                        renderRaidStage();
+                    }, impact);
+                }, start);
+                wait = Math.max(wait, start + (hits.big ? 1050 : 720) + 700);
+            } else {
+                later(() => renderRaidStage(), t);
+            }
             if (raid.team.every(h => h.hp <= 0)) {
-                raidLater(() => finishRaid(false), 2000);
+                raidLater(() => finishRaid(false), wait + 300);
                 return;
             }
-            raidLater(raidNextTurn, ok ? 1400 : 2400);
+            raidLater(raidNextTurn, wait);
         }
 
+        // 마왕 공격 계산. 연출에 쓸 결과(누가 얼마나 맞았는지)를 돌려줌
         function raidBossAttack(guarded, lines) {
             raid.attacks++;
             raid.countdown = RAID.attackEvery;
@@ -5088,7 +5358,7 @@
                 raid.dodged++;
                 lines.push(`💨 ${attackName}을(를) 모두 피했어요!`);
                 raidLog(`💨 ${attackName} → 회피로 피해 없음`);
-                return;
+                return { big, dodged: true, targets: [] };
             }
             const weak = raid.weaken;
             raid.weaken = false;
@@ -5098,6 +5368,7 @@
             const targets = big ? raid.team.map((h, i) => i).filter(i => raid.team[i].hp > 0) : [front];
             const hurtMul = hasRaidCombo('guard') ? 1 - RAID.comboGuard : 1;
             const parts = [];
+            const result = { big, dodged: false, targets: [] };
             targets.forEach(i => {
                 const h = raid.team[i];
                 let d = Math.max(Math.round(raw * RAID.minDmgRatio), Math.round(raw - h.def));
@@ -5106,13 +5377,14 @@
                 d = Math.round(d * hurtMul);
                 h.hp = Math.max(0, h.hp - d);
                 if (h.hp <= 0) raid.downs++;
+                result.targets.push({ i, d, down: h.hp <= 0, guarded: big && guarded });
                 parts.push(`${h.name} −${d}${h.hp <= 0 ? ' 💫' : ''}`);
                 raidLog(`${big ? raid.stage.special.name : '👹 마왕 공격'}${weak ? '(용의 숨결로 약해짐)' : ''} → ${h.name}: 공격력 ${Math.round(raw)} − 방어력 ${h.def} = ${base}` +
                     `${big && guarded ? ' → 막아서 1/4' : ''}${hurtMul < 1 ? ' → 기사단 −20%' : ''} = 피해 ${d}${h.hp <= 0 ? ' · 쓰러짐' : ` · 남은 체력 ${h.hp}`}`);
-                setTimeout(() => { if (raid) playFx(big ? raid.stage.special.fx : 'ms_strike', `raidHero${i}`, { shake: true }); }, 600);
             });
             if (big) lines.push(guarded ? `🛡️ ${raid.stage.special.name}을(를) 막았어요! (${parts.join(', ')})` : `💥 ${raid.stage.special.name}! (${parts.join(', ')})`);
             else lines.push(`👹 마왕이 앞줄을 공격! (${parts.join(', ')})`);
+            return result;
         }
 
         function finishRaid(win, forfeit) {
