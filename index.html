@@ -2514,6 +2514,39 @@
             from { opacity: 0; transform: translateY(14px) scale(0.96); }
             to { opacity: 1; transform: none; }
         }
+        /* 배경음악 설정 */
+        .bgm-main-btn.off, .bgm-mini.off { filter: grayscale(1); opacity: 0.75; }
+        .bgm-mini {
+            position: absolute; top: 18px; right: 72px; z-index: 2;
+            width: 46px; height: 46px; border-radius: 50%; border: 2px solid #f0cf73;
+            background: rgba(30, 16, 50, 0.85); font-size: 1.3rem; line-height: 1; cursor: pointer;
+            touch-action: manipulation;
+        }
+        .bgm-panel {
+            position: fixed; inset: 0; z-index: 4500; display: flex; align-items: center; justify-content: center;
+            background: rgba(0, 0, 0, 0.55); padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+        }
+        .bgm-panel[hidden] { display: none; }
+        .bgm-box {
+            position: relative; width: min(360px, 100%); padding: 22px 22px 16px; border-radius: 18px;
+            background: linear-gradient(160deg, #2d1b4e, #1a0f2e); border: 2px solid #f0cf73; color: #fff3d6;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); text-align: center;
+        }
+        .bgm-box h3 { margin: 0 0 14px; font-size: 1.35rem; color: #f0cf73; }
+        .bgm-close {
+            position: absolute; top: 6px; right: 8px; width: 46px; height: 46px; border: none; background: none;
+            color: #f0cf73; font-size: 2rem; cursor: pointer; touch-action: manipulation;
+        }
+        .bgm-toggle {
+            width: 100%; min-height: 52px; border-radius: 12px; border: 2px solid #68d391; background: #276749;
+            color: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
+        }
+        .bgm-toggle.off { border-color: #a0aec0; background: #4a5568; }
+        .bgm-vol-row { display: flex; align-items: center; gap: 12px; margin: 16px 0 6px; font-weight: 700; }
+        .bgm-vol-row input { flex: 1; height: 44px; accent-color: #f0cf73; touch-action: pan-y; }
+        .bgm-vol-row input:disabled { opacity: 0.4; }
+        .bgm-vol-row b { min-width: 3.2em; text-align: right; }
+        .bgm-note { margin: 8px 0 0; font-size: 0.85rem; opacity: 0.75; }
   </style>
  </head>
  <body>
@@ -2526,6 +2559,19 @@
           <button class="secondary" id="introSkipNo">아니오</button>
       </div>
       <div class="intro-hint" id="introHint"></div>
+  </div>
+  <div class="bgm-panel" id="bgmPanel" hidden onclick="closeBgmPanel(event)">
+      <div class="bgm-box" role="dialog" aria-label="배경음악 설정">
+          <button class="bgm-close" onclick="closeBgmPanel()" aria-label="닫기">×</button>
+          <h3>🎵 배경음악</h3>
+          <button class="bgm-toggle" id="bgmToggle" onclick="toggleBgm()">🔊 켜짐</button>
+          <label class="bgm-vol-row">
+              <span>크기</span>
+              <input type="range" id="bgmVol" min="0" max="100" step="5" value="50" oninput="setBgmVolume(this.value)">
+              <b id="bgmVolText">50%</b>
+          </label>
+          <p class="bgm-note">효과음은 그대로 나와요. 설정은 이 기기에 저장돼요.</p>
+      </div>
   </div>
   <div class="game-container">
    <h1 class="game-title" id="gameTitle">소수의 검: 수학 악마 전쟁 2</h1>  
@@ -2568,6 +2614,9 @@
          </button>
          <button class="tower-main-btn raid-main-btn" onclick="openRaid()">
              ⚔️ 삼총사 토벌전
+         </button>
+         <button class="tower-main-btn bgm-main-btn" onclick="openBgmPanel()" aria-label="배경음악 설정">
+             🎵 음악
          </button>
      </div>
    <div class="battle-layout">
@@ -2770,7 +2819,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.449 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.450 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -2846,6 +2895,7 @@
 <div class="tower-modal" id="towerModal">
     <div class="tower-content">
         <button class="shop-close" onclick="closeTower()">×</button>
+        <button class="bgm-mini" onclick="openBgmPanel()" aria-label="배경음악 설정">🎵</button>
         <h2 class="tower-title">🗼 실력의 탑</h2>
         <div class="tower-body">
             <div class="tower-track" id="towerTrack"></div>
@@ -2894,6 +2944,7 @@
 <div class="tower-modal" id="raidModal">
     <div class="tower-content raid-content">
         <button class="shop-close" onclick="closeRaid()" aria-label="닫기">×</button>
+        <button class="bgm-mini" onclick="openBgmPanel()" aria-label="배경음악 설정">🎵</button>
         <h2 class="tower-title">⚔️ 삼총사 토벌전</h2>
         <div id="raidSetup">
             <div class="raid-test" id="raidTestSetup" style="display: none;">
@@ -3013,6 +3064,7 @@
 <div class="tower-modal" id="hallModal">
     <div class="tower-content hall-content">
         <button class="shop-close" onclick="closeHall()">×</button>
+        <button class="bgm-mini" onclick="openBgmPanel()" aria-label="배경음악 설정">🎵</button>
         <h2 class="tower-title">🏛️ 노력의 전당</h2>
         <div class="hall-stage" id="hallStage">
             <div class="hall-fighter">
@@ -4351,6 +4403,7 @@
             document.getElementById('towerHeroBonus').textContent = `${hero.name}: ${TOWER_HERO_BONUS[hero.id]}`;
             showTowerScreen('towerIntro');
             document.getElementById('towerModal').style.display = 'flex';
+            setBgm('tower');
             renderTowerTrack();
             loadTowerFlags();
         }
@@ -4358,6 +4411,7 @@
         function closeTower() {
             if (tower && tower.running) finishTower();
             document.getElementById('towerModal').style.display = 'none';
+            setBgm('battle');
             resumeBattle(towerResumeActive);
         }
 
@@ -4747,6 +4801,7 @@
             raidStar = Math.min(raidStar, raidMaxStar(data));
             warmFx(['ms_strike', 'ms_guard']);
             document.getElementById('raidModal').style.display = 'flex';
+            setBgm('raid');
             renderRaidSetup();
             showRaidScreen('raidSetup');
         }
@@ -4755,6 +4810,7 @@
             if (raid && raid.running) finishRaid(false, true);
             raid = null;
             document.getElementById('raidModal').style.display = 'none';
+            setBgm('battle');
             resumeBattle(raidResumeActive);
             raidResumeActive = null;
             updateDisplay();
@@ -6103,6 +6159,7 @@
             setHallBars(1, 1);
             warmFx(['ms_strike', 'ms_guard', 'ms_clear']);
             document.getElementById('hallModal').style.display = 'flex';
+            setBgm('hall');
 
             const data = getHallData();
             if (!data.open) {
@@ -6120,6 +6177,7 @@
         function closeHall() {
             hall = null;
             document.getElementById('hallModal').style.display = 'none';
+            setBgm('battle');
             resumeBattle(hallResumeActive);
             updateDisplay();
             saveGameProgress();
@@ -6464,6 +6522,143 @@
             if (playing && playing.catch) playing.catch(() => {});
         }
 
+        // ===== 배경음악(BGM) =====
+        // Suno로 만든 연주곡을 Web Audio로 반복 재생. 볼륨은 GainNode로 조절(아이패드는 audio.volume이 먹지 않음)
+        // 아이패드는 한 번 누르기 전엔 소리가 안 나므로 첫 터치·키 입력 때 켬. 메모리를 아끼려고 지금 곡 하나만 들고 있음
+        const BGM_FILES = {
+            title: 'sounds/bgm_title.mp3', battle: 'sounds/bgm_battle.mp3', tower: 'sounds/bgm_tower.mp3',
+            hall: 'sounds/bgm_hall.mp3', raid: 'sounds/bgm_raid.mp3'
+        };
+        const BGM_KEY = 'mdBgm';   // 다른 게임과 저장 이름이 겹치지 않게 앞글자 md
+        const bgm = { on: true, vol: 50, ctx: null, master: null, want: 'battle', name: '', src: null, gain: null, bufs: {}, fail: {} };
+        try {
+            const saved = JSON.parse(localStorage.getItem(BGM_KEY) || 'null');
+            if (saved) {
+                bgm.on = saved.on !== false;
+                if (typeof saved.vol === 'number') bgm.vol = Math.max(0, Math.min(100, saved.vol));
+            }
+        } catch (e) {}
+
+        function saveBgmSetting() {
+            try { localStorage.setItem(BGM_KEY, JSON.stringify({ on: bgm.on, vol: bgm.vol })); } catch (e) {}
+        }
+
+        // 곡 파일은 -16 LUFS로 맞춰 둠. 50%면 효과음(약 -13 LUFS)보다 10dB쯤 작게 깔림
+        function bgmLevel() { return bgm.on ? Math.pow(bgm.vol / 100, 1.5) : 0; }
+
+        function bgmUnlock() {
+            if (!bgm.ctx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                try { bgm.ctx = new AC({ sampleRate: 32000 }); } catch (e) { try { bgm.ctx = new AC(); } catch (e2) { return; } }
+                bgm.master = bgm.ctx.createGain();
+                bgm.master.gain.value = bgmLevel();
+                bgm.master.connect(bgm.ctx.destination);
+            }
+            if (bgm.ctx.state !== 'running' && bgm.on && document.visibilityState !== 'hidden') {
+                const r = bgm.ctx.resume();
+                if (r && r.catch) r.catch(() => {});
+            }
+            bgmSync();
+        }
+        ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, bgmUnlock, true));
+        document.addEventListener('visibilitychange', () => {
+            if (!bgm.ctx) return;
+            if (document.visibilityState === 'hidden') bgm.ctx.suspend().catch(() => {});
+            else if (bgm.on) bgm.ctx.resume().catch(() => {});
+        });
+
+        function bgmLoad(name) {
+            if (!bgm.bufs[name]) {
+                bgm.bufs[name] = fetch(BGM_FILES[name])
+                    .then(r => { if (!r.ok) throw new Error('bgm'); return r.arrayBuffer(); })
+                    .then(data => new Promise((ok, no) => bgm.ctx.decodeAudioData(data, ok, no)));
+            }
+            return bgm.bufs[name];
+        }
+
+        // 장면에 맞는 곡으로 바꿈 (title·battle·tower·hall·raid, ''는 끔)
+        function setBgm(name) {
+            bgm.want = name || '';
+            bgmSync();
+        }
+
+        function bgmSync() {
+            const ctx = bgm.ctx;
+            if (!ctx) return;
+            const want = bgm.on && BGM_FILES[bgm.want] && !bgm.fail[bgm.want] ? bgm.want : '';
+            if (want === bgm.name) return;
+            const old = bgm.name;
+            if (bgm.gain) {
+                const g = bgm.gain, s = bgm.src, t = ctx.currentTime;
+                g.gain.cancelScheduledValues(t);
+                g.gain.setValueAtTime(g.gain.value, t);
+                g.gain.linearRampToValueAtTime(0, t + 1.2);
+                setTimeout(() => { try { s.stop(); } catch (e) {} g.disconnect(); }, 1400);
+                bgm.gain = null;
+                bgm.src = null;
+            }
+            if (old && old !== want) delete bgm.bufs[old];   // 지난 곡은 메모리에서 내려놓음 (다시 필요하면 캐시에서 금방 읽음)
+            bgm.name = want;
+            if (!want) return;
+            bgmLoad(want).then(buf => {
+                if (bgm.name !== want || bgm.gain) return;
+                const g = ctx.createGain(), t = ctx.currentTime;
+                g.gain.setValueAtTime(0, t);
+                g.gain.linearRampToValueAtTime(1, t + 1.5);
+                g.connect(bgm.master);
+                const s = ctx.createBufferSource();
+                s.buffer = buf;
+                s.loop = true;
+                s.connect(g);
+                s.start();
+                bgm.gain = g;
+                bgm.src = s;
+            }).catch(() => {
+                delete bgm.bufs[want];
+                bgm.fail[want] = true;
+                if (bgm.name === want) bgm.name = '';
+            });
+        }
+
+        function renderBgmPanel() {
+            const toggle = document.getElementById('bgmToggle');
+            if (!toggle) return;
+            toggle.textContent = bgm.on ? '🔊 켜짐' : '🔇 꺼짐';
+            toggle.classList.toggle('off', !bgm.on);
+            document.getElementById('bgmVol').value = bgm.vol;
+            document.getElementById('bgmVol').disabled = !bgm.on;
+            document.getElementById('bgmVolText').textContent = bgm.vol + '%';
+            document.querySelectorAll('.bgm-mini, .bgm-main-btn').forEach(btn => btn.classList.toggle('off', !bgm.on));
+        }
+
+        function openBgmPanel() {
+            bgmUnlock();
+            renderBgmPanel();
+            document.getElementById('bgmPanel').hidden = false;
+        }
+
+        function closeBgmPanel(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('bgmPanel').hidden = true;
+        }
+
+        function toggleBgm() {
+            bgm.on = !bgm.on;
+            saveBgmSetting();
+            bgmUnlock();
+            if (bgm.master) bgm.master.gain.setTargetAtTime(bgmLevel(), bgm.ctx.currentTime, 0.05);
+            bgmSync();
+            renderBgmPanel();
+        }
+
+        function setBgmVolume(value) {
+            bgm.vol = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+            saveBgmSetting();
+            if (bgm.master) bgm.master.gain.setTargetAtTime(bgmLevel(), bgm.ctx.currentTime, 0.05);
+            document.getElementById('bgmVolText').textContent = bgm.vol + '%';
+        }
+
         // target: 'villain'(마왕 쪽) 또는 'hero'(용사 쪽)
         function playFx(name, target, options) {
             const opts = options || {};
@@ -6733,6 +6928,7 @@
             main.pause();
             main.hidden = true;
             title.hidden = false;
+            setBgm('title');
             const playing = title.play();
             if (playing && playing.catch) playing.catch(() => {});
             setIntroHint('계속하시려면 아무 키나 누르세요');
@@ -6753,6 +6949,7 @@
         function finishIntro() {
             if (introState === 'off') return;
             introState = 'off';
+            setBgm('battle');
             clearInterval(introHold);
             document.removeEventListener('keydown', onIntroKey, true);
             const screen = document.getElementById('introScreen');
@@ -6803,6 +7000,7 @@
             const screen = document.getElementById('introScreen');
             const main = document.getElementById('introVideo');
             introState = 'starting';
+            setBgm('');
             document.documentElement.style.overflow = 'hidden';
             try { introFirstVisit = localStorage.getItem(INTRO_SEEN_KEY) !== '1'; } catch (e) { introFirstVisit = true; }
 

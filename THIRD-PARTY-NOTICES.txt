@@ -4,6 +4,8 @@
 아래는 함께 쓰는 효과음·글꼴의 라이선스입니다.
 
 ==============================================================================
+배경음악(sounds/bgm_title.mp3, bgm_battle.mp3, bgm_tower.mp3, bgm_hall.mp3, bgm_raid.mp3): Suno로 만든 AI 연주곡. 선생님이 Suno 유료 요금제(Premier)로 만들어 이 게임에 씀. https://suno.com
+
 효과음·gif: Pixabay
 ==============================================================================
 Pixabay 콘텐츠 라이선스(Pixabay Content License): 상업·비상업 모두 무료로 쓸 수 있고 출처 표기는 의무가 아님. 단, 소리·영상만 따로 떼어 파는 것은 금지. https://pixabay.com/service/license-summary/
