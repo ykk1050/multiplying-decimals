@@ -2362,6 +2362,8 @@
             border-radius: 14px;
             border: 2px solid #b89139;
             background: linear-gradient(180deg, rgba(20, 10, 30, 0.55), rgba(20, 10, 30, 0.85)), #2b2110;
+            background-size: cover;
+            background-position: center 65%;
         }
         .raid-team { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; }
         .raid-hero { width: 33%; max-width: calc(var(--raid-hero-size) + 60px); text-align: center; transition: transform 0.2s, opacity 0.2s; }
@@ -2728,7 +2730,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.445 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.446 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -4606,9 +4608,9 @@
         const RAID = {
             dailyRewards: 3,
             stars: [
-                { boss: 1, hp: 480, atk: 24, floor: 6, time: 22, runes: 5, coins: 15, firstCoins: 50 },
-                { boss: 5, hp: 760, atk: 32, floor: 16, time: 20, runes: 7, coins: 20, firstCoins: 100 },
-                { boss: 9, hp: 1050, atk: 42, floor: 28, time: 18, runes: 10, coins: 30, firstCoins: 150 }
+                { boss: 1, hp: 480, atk: 24, floor: 6, time: 22, runes: 5, coins: 15, firstCoins: 50, bg: 'images/bg_raid_fire.webp' },
+                { boss: 5, hp: 760, atk: 32, floor: 16, time: 20, runes: 7, coins: 20, firstCoins: 100, bg: 'images/bg_raid_earth.webp' },
+                { boss: 9, hp: 1050, atk: 42, floor: 28, time: 18, runes: 10, coins: 30, firstCoins: 150, bg: 'images/bg_raid_final.webp' }
             ],
             attackEvery: 2,      // 마왕은 2문제마다 공격 (틀리면 1문제 더 빨리)
             bigEvery: 3,         // 3번째 공격마다 큰 공격 (미리 알려 줌)
@@ -4795,6 +4797,7 @@
             };
             warmFx([raid.stage.special.fx, ...raid.team.map(h => h.fx), ...raid.team.map(h => 'ult_' + h.id)]);
             document.getElementById('raidBossImage').src = raid.stage.image;
+            document.querySelector('.raid-stage').style.backgroundImage = `linear-gradient(180deg, rgba(10, 5, 20, 0.2), rgba(10, 5, 20, 0.35) 55%, rgba(10, 5, 20, 0.7)), url('${S.bg}')`;
             document.getElementById('raidBossName').textContent = `${'★'.repeat(star)} ${raidBossName(star)}`;
             document.getElementById('raidFeedback').textContent = RAID_TEST ? '🧪 시험 모드예요. 위의 초록 시험 버튼을 써 보세요.' : rewarded ? '' : '오늘 보상은 모두 받았어요. 이번 판은 연습이에요.';
             document.getElementById('raidTestPlay').style.display = RAID_TEST ? 'flex' : 'none';
