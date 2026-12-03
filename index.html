@@ -2293,6 +2293,113 @@
         .hall-locked-text { font-size: 1.15rem; font-weight: 800; }
         .hall-progress { font-weight: 800; color: #7a5214; }
 
+        /* ===== 삼총사 토벌전 ===== */
+        .tower-main-btn.raid-main-btn { background: linear-gradient(180deg, #9b2c3a, #4d1019); }
+        .raid-content { max-width: 940px; padding: 14px 18px; }
+        .raid-content .tower-title { font-size: 1.5rem; margin-bottom: 6px; }
+        .raid-rules { max-width: 640px; font-size: 0.86rem; margin-bottom: 8px; }
+        .raid-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+        .raid-slot, .raid-pick {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-height: 44px;
+            padding: 6px 4px;
+            border-radius: 12px;
+            border: 2px solid #b8913f;
+            background: linear-gradient(180deg, #fffaf0, #ead7a8);
+            color: #4e330a;
+            font-family: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .raid-slot { flex-direction: row; justify-content: center; gap: 8px; min-height: 64px; }
+        .raid-slot img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
+        .raid-slot b, .raid-pick b { font-size: 0.95rem; }
+        .raid-slot small, .raid-pick small { font-size: 0.74rem; color: #6b5228; }
+        .raid-slot.empty { border-style: dashed; background: rgba(138, 106, 43, 0.12); cursor: default; flex-direction: column; gap: 0; }
+        .raid-slot-pos { font-size: 0.72rem; font-weight: 800; color: #9b2c3a; }
+        .raid-slot:not(.empty) .raid-slot-pos { writing-mode: vertical-rl; }
+        .raid-slot-plus { font-size: 1.4rem; font-weight: 800; color: #8a6a2b; line-height: 1; }
+        .raid-slot em, .raid-pick em { font-style: normal; font-size: 0.7rem; padding: 0 4px; border-radius: 4px; background: #8a6a2b; color: #fff6dc; }
+        .raid-hero-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+        .raid-pick img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+        .raid-pick.picked { border-color: #9b2c3a; background: linear-gradient(180deg, #ffe9dc, #f2b9a5); box-shadow: 0 0 0 3px rgba(155, 44, 58, 0.35); }
+        .raid-combos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
+        .raid-combo { padding: 4px 10px; border-radius: 16px; font-size: 0.82rem; font-weight: 800; color: #8a7a5a; background: rgba(138, 106, 43, 0.1); border: 1px dashed #c9b27a; }
+        .raid-combo small { font-weight: 600; }
+        .raid-combo.on { color: #fff6dc; background: linear-gradient(180deg, #b8620f, #7a3d08); border: 1px solid #f0cf73; }
+        .raid-stars { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .raid-star {
+            min-width: 150px;
+            min-height: 48px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 2px solid #b8913f;
+            background: #2a2144;
+            color: #f0cf73;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            touch-action: manipulation;
+        }
+        .raid-star small { font-size: 0.72rem; color: #f3e6bf; }
+        .raid-star.on { background: linear-gradient(180deg, #9b2c3a, #4d1019); box-shadow: 0 0 0 3px rgba(240, 207, 115, 0.6); }
+        .raid-star:disabled { opacity: 0.45; cursor: not-allowed; }
+        #raidStartBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .raid-stage {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            padding: 10px 14px 8px;
+            border-radius: 14px;
+            border: 2px solid #b89139;
+            background: linear-gradient(180deg, rgba(20, 10, 30, 0.55), rgba(20, 10, 30, 0.85)), #2b2110;
+        }
+        .raid-team { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; }
+        .raid-hero { width: 33%; max-width: 130px; text-align: center; transition: transform 0.2s, opacity 0.2s; }
+        .raid-hero.active { transform: translateY(-6px); }
+        .raid-hero.active .raid-avatar img { border-color: #7ee0a0; box-shadow: 0 0 14px rgba(126, 224, 160, 0.8); }
+        .raid-hero.down { opacity: 0.4; filter: grayscale(1); }
+        .raid-avatar { position: relative; width: 72px; height: 72px; margin: 0 auto 4px; }
+        .raid-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 2px solid #f0cf73; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
+        .raid-avatar.boss { width: 104px; height: 104px; }
+        .raid-avatar.boss img { border-color: #e2475b; box-shadow: 0 0 18px rgba(226, 71, 91, 0.7); }
+        .raid-avatar.shake { animation: avatarShake 0.45s ease-in-out; }
+        .raid-boss { width: 34%; max-width: 280px; text-align: center; }
+        .raid-hero-name { color: #fff; font-weight: 800; font-size: 0.8rem; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .raid-hp { color: #f3e6bf; font-size: 0.74rem; font-weight: 700; margin-top: 2px; }
+        .raid-boss-bar { position: relative; height: 14px; }
+        .raid-boss-bar::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(90deg, transparent calc(33.3% - 1px), #1a0d10 calc(33.3% - 1px), #1a0d10 calc(33.3% + 1px), transparent calc(33.3% + 1px), transparent calc(66.6% - 1px), #1a0d10 calc(66.6% - 1px), #1a0d10 calc(66.6% + 1px), transparent calc(66.6% + 1px)); }
+        .raid-play-grid .answer-input { width: 100%; max-width: 270px; }
+        .raid-boss-bar .hall-bar-fill.master { background: linear-gradient(90deg, #e2475b, #ff8a5c); }
+        .raid-alert { margin: 8px 0 4px; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; color: #4e330a; background: rgba(138, 106, 43, 0.15); }
+        .raid-alert.big { color: #fff; background: linear-gradient(90deg, #9b2c3a, #c0392b); animation: raidPulse 1s ease-in-out infinite alternate; }
+        @keyframes raidPulse { from { box-shadow: 0 0 0 rgba(226, 71, 91, 0); } to { box-shadow: 0 0 14px rgba(226, 71, 91, 0.8); } }
+        .raid-play-grid .tower-problem { font-size: 1.5rem; margin: 8px 0; }
+        .raid-play-grid .tower-feedback { font-size: 0.88rem; min-height: 2.6em; }
+        .raid-result-title { font-size: 1.4rem; font-weight: 800; }
+        .raid-log { text-align: left; margin: 6px 0 10px; }
+        .raid-log summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+        .raid-log ol { max-height: 34vh; overflow-y: auto; font-size: 0.8rem; padding-left: 22px; margin: 0; }
+        @media (max-width: 900px) {
+            .raid-hero-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .raid-avatar { width: 54px; height: 54px; }
+            .raid-avatar.boss { width: 74px; height: 74px; }
+            .raid-slot { flex-direction: column; gap: 0; }
+            .raid-slot:not(.empty) .raid-slot-pos { writing-mode: horizontal-tb; }
+            .raid-star { min-width: 0; flex: 1; }
+        }
+
         /* ===== 강화 표시 ===== */
         .lv-badge {
             display: inline-block;
@@ -2404,6 +2511,9 @@
          </button>
          <button class="tower-main-btn collection-main-btn" onclick="openCollection()">
              📖 도감
+         </button>
+         <button class="tower-main-btn raid-main-btn" onclick="openRaid()">
+             ⚔️ 삼총사 토벌전
          </button>
      </div>
    <div class="battle-layout">
@@ -2606,7 +2716,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.440 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.441 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -2723,6 +2833,72 @@
                     <button class="tower-btn secondary" onclick="closeTower()">돌아가기</button>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="tower-modal" id="raidModal">
+    <div class="tower-content raid-content">
+        <button class="shop-close" onclick="closeRaid()" aria-label="닫기">×</button>
+        <h2 class="tower-title">⚔️ 삼총사 토벌전</h2>
+        <div id="raidSetup">
+            <ul class="tower-rules raid-rules">
+                <li>용사 3명이 차례로 문제를 풀어요. 용사마다 문제 종류가 달라요.</li>
+                <li>맞히면 공격! 틀리면 마왕 공격이 빨리 와요. 마왕은 맨 앞 용사를 때려요.</li>
+                <li>🌟 3문제 연속 정답이면 합동 필살기 (쓰러진 동료도 다시 일어나요)</li>
+                <li>⚠️ 큰 공격은 미리 알려 줘요. 그 차례 문제를 맞히면 막을 수 있어요.</li>
+                <li>아직 사지 않은 용사는 <b>견습</b>(능력 70%)으로 함께 싸워요.</li>
+            </ul>
+            <div class="raid-slots" id="raidSlots"></div>
+            <div class="raid-hero-list" id="raidHeroList"></div>
+            <div class="raid-combos" id="raidComboList"></div>
+            <div class="raid-stars" id="raidStars"></div>
+            <p class="tower-hero-bonus" id="raidRewardInfo"></p>
+            <button class="tower-btn" id="raidStartBtn" onclick="startRaid()">⚔️ 토벌 시작!</button>
+        </div>
+        <div id="raidPlay" style="display: none;">
+            <div class="raid-stage">
+                <div class="raid-team">
+                    <div class="raid-hero" id="raidHero0"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div></div>
+                    <div class="raid-hero" id="raidHero1"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div></div>
+                    <div class="raid-hero" id="raidHero2"><div class="raid-avatar"><img alt=""></div><div class="raid-hero-name"></div><div class="hall-bar"><div class="hall-bar-fill hero"></div></div><div class="raid-hp"></div></div>
+                </div>
+                <div class="raid-boss">
+                    <div class="raid-avatar boss" id="raidBossAvatar"><img id="raidBossImage" alt="마왕"></div>
+                    <div class="raid-hero-name" id="raidBossName"></div>
+                    <div class="hall-bar raid-boss-bar"><div class="hall-bar-fill master" id="raidBossBar"></div></div>
+                    <div class="raid-hp" id="raidBossHp"></div>
+                </div>
+            </div>
+            <div class="raid-alert" id="raidAlert"></div>
+            <div class="hall-play-grid raid-play-grid">
+                <div>
+                    <div class="tower-status"><span id="raidTurn"></span><span id="raidTime"></span></div>
+                    <div class="tower-timer"><div class="tower-timer-fill" id="raidTimerFill"></div></div>
+                    <div class="tower-problem" id="raidProblem"></div>
+                    <div class="tower-streak" id="raidStreak"></div>
+                    <div class="tower-feedback" id="raidFeedback"></div>
+                </div>
+                <div>
+                    <div id="raidPadArea">
+                        <input type="text" readonly inputmode="none" autocomplete="off" class="answer-input" id="raidAnswer" placeholder="답을 입력">
+                        <div class="num-pad parchment" data-target="raidAnswer"></div>
+                        <button class="tower-btn" onclick="submitRaidAnswer()">✔ 제출</button>
+                    </div>
+                    <div class="tower-choices" id="raidChoices"></div>
+                </div>
+            </div>
+        </div>
+        <div id="raidResult" style="display: none;">
+            <p class="raid-result-title" id="raidResultTitle"></p>
+            <p id="raidResultInfo"></p>
+            <p class="tower-hero-bonus" id="raidResultReward"></p>
+            <details class="raid-log">
+                <summary>📜 이번 전투 기록 보기</summary>
+                <ol id="raidResultLog"></ol>
+            </details>
+            <button class="tower-btn" onclick="backToRaidSetup()">다시 도전</button>
+            <button class="tower-btn secondary" onclick="closeRaid()">돌아가기</button>
         </div>
     </div>
 </div>
@@ -4400,6 +4576,466 @@
             saveGameProgress();
         }
 
+        // ===== 삼총사 토벌전: 용사 3명이 함께 강한 마왕과 싸우는 모드 =====
+        // 수치는 시뮬레이터로 맞춤. 분당 보상은 실력의 탑보다 적고, 보상은 하루 3판까지만 줌
+        const RAID = {
+            dailyRewards: 3,
+            stars: [
+                { boss: 1, hp: 480, atk: 24, floor: 6, time: 22, runes: 5, coins: 15, firstCoins: 50 },
+                { boss: 5, hp: 760, atk: 32, floor: 16, time: 20, runes: 7, coins: 20, firstCoins: 100 },
+                { boss: 9, hp: 1050, atk: 42, floor: 28, time: 18, runes: 10, coins: 30, firstCoins: 150 }
+            ],
+            attackEvery: 2,      // 마왕은 2문제마다 공격 (틀리면 1문제 더 빨리)
+            bigEvery: 3,         // 3번째 공격마다 큰 공격 (미리 알려 줌)
+            bigMult: 1.6,
+            guardMult: 0.25,     // 큰 공격 차례 문제를 맞히면 피해 1/4
+            phaseAtk: 0.15,      // 체력 줄이 하나 깨질 때마다 마왕 공격력 +15%
+            minDmgRatio: 0.3,
+            apprentice: 0.7,     // 사지 않은 용사는 견습 (능력치 70%)
+            ninjaDmg: 1.5,
+            ninjaTime: 0.7,
+            jointEvery: 3,
+            jointMult: 1.5,
+            reviveRatio: 0.3,
+            lossShare: 0.5,      // 지면 (준 피해 비율 × 승리 보상의 절반)
+            bigTimeBonus: 5,
+            comboAttack: 0.2,
+            comboGuard: 0.2,
+            comboHeal: 0.15,
+            combos: [
+                { id: 'knights', name: '🛡️ 기사단', need: ['knight', 'paladin', 'dragon'], effect: 'guard', desc: '받는 피해 −20%' },
+                { id: 'shadow', name: '🌙 그림자 사냥단', need: ['archer', 'ninja', 'mage'], effect: 'attack', desc: '공격력 +20%' },
+                { id: 'light', name: '✨ 빛과 별', need: ['paladin', 'mage'], effect: 'heal', desc: '합동 필살기 때 모두 체력 15% 회복' },
+                { id: 'wind', name: '🏹 용과 화살', need: ['dragon', 'archer'], effect: 'bigTime', desc: '큰 공격을 막는 문제 시간 +5초' }
+            ]
+        };
+        const RAID_QUESTION = { knight: 'calc', mage: 'point', archer: 'estimate', paladin: 'compare', ninja: 'calc', dragon: 'twin' };
+        const RAID_ROLE = { knight: '🧮 계산', mage: '✨ 소수점 찾기', archer: '🎯 어림', paladin: '🚪 크기 비교', ninja: '⚡ 빠른 계산', dragon: '👯 쌍둥이 식' };
+        const RAID_SCREENS = ['raidSetup', 'raidPlay', 'raidResult'];
+        let raid = null;
+        let raidTeam = [];
+        let raidStar = 1;
+        let raidResumeActive = null;
+        let raidNextTimer = null;
+
+        function getRaidData() {
+            const d = secureLoad('raidData').data;
+            const data = (d && typeof d === 'object') ? d : {};
+            const today = localDateKey();
+            const clears = [0, 1, 2].map(i => (Array.isArray(data.clears) && Number(data.clears[i])) || 0);
+            const team = Array.isArray(data.team) ? data.team.filter((id, i, a) => HEROES.some(h => h.id === id) && a.indexOf(id) === i).slice(0, 3) : [];
+            return { date: today, plays: data.date === today ? (Number(data.plays) || 0) : 0, clears, team };
+        }
+
+        const raidMaxStar = data => 1 + (data.clears[0] > 0 ? 1 : 0) + (data.clears[0] > 0 && data.clears[1] > 0 ? 1 : 0);
+        const raidCombos = ids => RAID.combos.filter(c => c.need.every(id => ids.includes(id)));
+        const hasRaidCombo = effect => !!raid && raid.combos.some(c => c.effect === effect);
+        const raidBossName = star => `각성한 ${VILLAIN_STAGES[RAID.stars[star - 1].boss].name}`;
+
+        function raidHeroStats(id, owned) {
+            const h = HEROES.find(x => x.id === id);
+            const k = owned ? 1 : RAID.apprentice;
+            const max = Math.round(h.stats.hp * k);
+            return {
+                id, name: h.name, image: h.image, fx: h.basicFx || 'ms_strike', apprentice: !owned, q: RAID_QUESTION[id],
+                max, hp: max, atk: Math.round(h.stats.attack * k), def: Math.round(h.stats.defense * k)
+            };
+        }
+
+        function showRaidScreen(id) {
+            RAID_SCREENS.forEach(x => { document.getElementById(x).style.display = x === id ? 'block' : 'none'; });
+        }
+
+        function openRaid() {
+            raidResumeActive = pauseBattle();
+            raid = null;
+            const data = getRaidData();
+            if (!raidTeam.length) raidTeam = data.team.slice();
+            raidStar = Math.min(raidStar, raidMaxStar(data));
+            warmFx(['ms_strike', 'ms_guard']);
+            document.getElementById('raidModal').style.display = 'flex';
+            renderRaidSetup();
+            showRaidScreen('raidSetup');
+        }
+
+        function closeRaid() {
+            if (raid && raid.running) finishRaid(false, true);
+            raid = null;
+            document.getElementById('raidModal').style.display = 'none';
+            resumeBattle(raidResumeActive);
+            raidResumeActive = null;
+            updateDisplay();
+            saveGameProgress();
+        }
+
+        function backToRaidSetup() {
+            raid = null;
+            renderRaidSetup();
+            showRaidScreen('raidSetup');
+        }
+
+        function pickRaidHero(id) {
+            if (raid && raid.running) return;
+            const at = raidTeam.indexOf(id);
+            if (at >= 0) raidTeam.splice(at, 1);
+            else if (raidTeam.length < 3) raidTeam.push(id);
+            renderRaidSetup();
+        }
+
+        function unpickRaidHero(i) {
+            if (raid && raid.running) return;
+            raidTeam.splice(i, 1);
+            renderRaidSetup();
+        }
+
+        function setRaidStar(star) {
+            if (star >= 1 && star <= raidMaxStar(getRaidData())) raidStar = star;
+            renderRaidSetup();
+        }
+
+        function renderRaidSetup() {
+            const data = getRaidData();
+            const owned = getHeroData().owned;
+            const slots = [0, 1, 2].map(i => {
+                const id = raidTeam[i];
+                const pos = i === 0 ? '🛡️ 앞줄' : '뒷줄';
+                if (!id) return `<button type="button" class="raid-slot empty" disabled><span class="raid-slot-pos">${pos}</span><span class="raid-slot-plus">+</span><small>아래에서 고르기</small></button>`;
+                const h = raidHeroStats(id, owned.includes(id));
+                return `<button type="button" class="raid-slot" onclick="unpickRaidHero(${i})" aria-label="${h.name} 빼기">
+                    <span class="raid-slot-pos">${pos}</span><img src="${h.image}" alt=""><b>${h.name}${h.apprentice ? ' <em>견습</em>' : ''}</b><small>${RAID_ROLE[id]}</small></button>`;
+            }).join('');
+            document.getElementById('raidSlots').innerHTML = slots;
+
+            document.getElementById('raidHeroList').innerHTML = HEROES.map(hero => {
+                const h = raidHeroStats(hero.id, owned.includes(hero.id));
+                const picked = raidTeam.includes(hero.id);
+                return `<button type="button" class="raid-pick${picked ? ' picked' : ''}" onclick="pickRaidHero('${hero.id}')">
+                    <img src="${h.image}" alt=""><b>${h.name}${h.apprentice ? ' <em>견습</em>' : ''}</b>
+                    <small>${RAID_ROLE[hero.id]}</small><small>❤️${h.max} ⚔️${h.atk} 🛡️${h.def}</small></button>`;
+            }).join('');
+
+            const active = raidCombos(raidTeam);
+            document.getElementById('raidComboList').innerHTML = RAID.combos.map(c => {
+                const names = c.need.map(id => HEROES.find(h => h.id === id).name).join('+');
+                return `<span class="raid-combo${active.includes(c) ? ' on' : ''}">${c.name} <small>${names}: ${c.desc}</small></span>`;
+            }).join('');
+
+            const maxStar = raidMaxStar(data);
+            document.getElementById('raidStars').innerHTML = RAID.stars.map((s, i) => {
+                const star = i + 1;
+                const locked = star > maxStar;
+                return `<button type="button" class="raid-star${star === raidStar ? ' on' : ''}" onclick="setRaidStar(${star})" ${locked ? 'disabled' : ''}>
+                    ${'★'.repeat(star)}<small>${locked ? `🔒 ★${star - 1} 승리 후` : raidBossName(star)}</small></button>`;
+            }).join('');
+
+            const S = RAID.stars[raidStar - 1];
+            const left = Math.max(0, RAID.dailyRewards - data.plays);
+            const first = data.clears[raidStar - 1] ? '' : ` · 첫 승리 보너스 💰${S.firstCoins}`;
+            document.getElementById('raidRewardInfo').textContent = left > 0
+                ? `이기면 🔷 룬 ${S.runes} · 💰 ${S.coins}${first} (오늘 보상 남은 판: ${left} / ${RAID.dailyRewards})`
+                : `오늘 보상은 모두 받았어요. 연습으로 싸울 수 있어요.${first ? ` (첫 승리 보너스 💰${S.firstCoins}은 받을 수 있어요)` : ''}`;
+            const btn = document.getElementById('raidStartBtn');
+            btn.disabled = raidTeam.length !== 3;
+            btn.textContent = raidTeam.length === 3 ? '⚔️ 토벌 시작!' : `용사 ${3 - raidTeam.length}명을 더 골라요`;
+        }
+
+        function startRaid() {
+            if (raidTeam.length !== 3 || (raid && raid.running)) return;
+            const data = getRaidData();
+            const star = Math.min(raidStar, raidMaxStar(data));
+            const rewarded = data.plays < RAID.dailyRewards;
+            if (rewarded) data.plays++;   // 시작할 때 한 판을 씀 (중간에 닫거나 새로고침해도 한 판)
+            data.team = raidTeam.slice();
+            secureSave('raidData', data);
+            const owned = getHeroData().owned;
+            const S = RAID.stars[star - 1];
+            raid = {
+                star, S, stage: VILLAIN_STAGES[S.boss], rewarded, running: true,
+                team: raidTeam.map(id => raidHeroStats(id, owned.includes(id))), combos: raidCombos(raidTeam),
+                boss: S.hp, turn: 0, hero: 0, streak: 0, countdown: RAID.attackEvery, attacks: 0, phase: 0,
+                q: null, limit: 0, deadline: 0, startedAt: 0, timer: null, busy: true, away: false,
+                correct: 0, wrong: 0, downs: 0, log: []
+            };
+            warmFx([raid.stage.special.fx, ...raid.team.map(h => h.fx), ...raid.team.map(h => 'ult_' + h.id)]);
+            document.getElementById('raidBossImage').src = raid.stage.image;
+            document.getElementById('raidBossName').textContent = `${'★'.repeat(star)} ${raidBossName(star)}`;
+            document.getElementById('raidFeedback').textContent = rewarded ? '' : '오늘 보상은 모두 받았어요. 이번 판은 연습이에요.';
+            raidLog(`⚔️ ${raidBossName(star)} 토벌 시작! (${raid.team.map(h => h.name).join(', ')})`);
+            if (raid.combos.length) raidLog(`🤝 조합 보너스: ${raid.combos.map(c => `${c.name}(${c.desc})`).join(', ')}`);
+            showRaidScreen('raidPlay');
+            raidNextTurn();
+        }
+
+        function raidLog(text) {
+            if (raid) raid.log.push(text);
+        }
+
+        function raidLater(fn, ms) {
+            clearTimeout(raidNextTimer);
+            raidNextTimer = setTimeout(() => { raidNextTimer = null; fn(); }, ms);
+        }
+
+        function raidFrontIndex() {
+            return raid.team.findIndex(h => h.hp > 0);
+        }
+
+        function raidNextTurn() {
+            if (!raid || !raid.running || raid.away) return;
+            let idx = raid.turn % 3;
+            for (let i = 0; i < 3; i++) {
+                if (raid.team[(idx + i) % 3].hp > 0) { idx = (idx + i) % 3; break; }
+            }
+            raid.hero = idx;
+            raid.turn = idx + 1;
+            const hero = raid.team[idx];
+            const q = makeTowerQuestion(raid.S.floor, hero.q);
+            raid.q = q;
+            const bigCharging = (raid.attacks + 1) % RAID.bigEvery === 0;
+            const bigNow = bigCharging && raid.countdown === 1;
+            let limit = raid.S.time * (hero.id === 'ninja' ? RAID.ninjaTime : 1);
+            if (bigNow && hasRaidCombo('bigTime')) limit += RAID.bigTimeBonus;
+            raid.limit = Math.round(limit);
+            raid.startedAt = Date.now();
+            raid.deadline = raid.startedAt + raid.limit * 1000;
+            raid.busy = false;
+
+            const alert = document.getElementById('raidAlert');
+            alert.className = 'raid-alert' + (bigCharging ? ' big' : '');
+            alert.textContent = bigNow
+                ? `⚠️ 마왕이 ${raid.stage.special.name}을(를) 쏘려고 해요! 이 문제를 맞히면 막아요`
+                : bigCharging
+                    ? `⚠️ 마왕이 ${raid.stage.special.name}을(를) 모으고 있어요 · ${raid.countdown}문제 뒤 (틀리면 더 빨리 와요)`
+                    : `👹 마왕 공격까지 ${raid.countdown}문제 (틀리면 더 빨리 와요)`;
+            document.getElementById('raidTurn').textContent = `${hero.name} 차례 · ${RAID_ROLE[hero.id]}`;
+            document.getElementById('raidProblem').textContent = q.text;
+            document.getElementById('raidAnswer').value = '';
+            document.getElementById('raidPadArea').style.display = q.input === 'pad' ? 'block' : 'none';
+            const choices = document.getElementById('raidChoices');
+            choices.innerHTML = '';
+            choices.style.display = q.input === 'choice' ? 'grid' : 'none';
+            choices.className = 'tower-choices' + (q.options && q.options.length === 2 ? ' two' : '');
+            if (q.input === 'choice') {
+                q.options.forEach((label, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'tower-choice';
+                    btn.textContent = label;
+                    btn.onclick = () => chooseRaidOption(i);
+                    choices.appendChild(btn);
+                });
+            }
+            renderRaidStage();
+            clearInterval(raid.timer);
+            raid.timer = setInterval(updateRaidTimer, 100);
+            updateRaidTimer();
+        }
+
+        function renderRaidStage() {
+            if (!raid) return;
+            const front = raidFrontIndex();
+            raid.team.forEach((h, i) => {
+                const el = document.getElementById(`raidHero${i}`);
+                el.className = 'raid-hero' + (h.hp <= 0 ? ' down' : '') + (i === raid.hero && raid.running ? ' active' : '');
+                el.querySelector('img').src = h.image;
+                el.querySelector('.raid-hero-name').textContent = (i === front ? '🛡️ ' : '') + h.name + (h.apprentice ? ' (견습)' : '');
+                el.querySelector('.hall-bar-fill').style.width = `${Math.max(0, h.hp / h.max) * 100}%`;
+                el.querySelector('.raid-hp').textContent = h.hp > 0 ? `${h.hp} / ${h.max}` : '💫 쓰러짐';
+            });
+            document.getElementById('raidBossBar').style.width = `${Math.max(0, raid.boss / raid.S.hp) * 100}%`;
+            document.getElementById('raidBossHp').textContent = `${Math.max(0, raid.boss)} / ${raid.S.hp}${raid.phase ? ` · 😡 공격력 +${Math.round(RAID.phaseAtk * raid.phase * 100)}%` : ''}`;
+            const need = RAID.jointEvery - (raid.streak % RAID.jointEvery);
+            document.getElementById('raidStreak').textContent = `🔥 ${raid.streak}연속 · 합동 필살기까지 ${need}문제`;
+        }
+
+        function updateRaidTimer() {
+            if (!raid || !raid.running || !raid.q || raid.busy) return;
+            const left = raid.deadline - Date.now();
+            document.getElementById('raidTimerFill').style.width = `${Math.max(0, left / (raid.limit * 1000) * 100)}%`;
+            document.getElementById('raidTime').textContent = `${Math.max(0, Math.ceil(left / 1000))}초`;
+            if (left <= 0) raidAnswered(false, '⏰ 시간 초과!');
+        }
+
+        function submitRaidAnswer() {
+            if (!raid || !raid.running || !raid.q || raid.busy || raid.q.input !== 'pad') return;
+            if (Date.now() - raid.startedAt < 500) return;   // 매크로 방지
+            const value = parseFloat(document.getElementById('raidAnswer').value);
+            if (isNaN(value)) return;
+            raidAnswered(Math.abs(value - raid.q.answer) < 0.001);
+        }
+
+        function chooseRaidOption(i) {
+            if (!raid || !raid.running || !raid.q || raid.busy || raid.q.input !== 'choice') return;
+            if (Date.now() - raid.startedAt < 500) return;
+            raidAnswered(i === raid.q.answer);
+        }
+
+        function raidAnswered(ok, message) {
+            raid.busy = true;
+            clearInterval(raid.timer);
+            raid.timer = null;
+            const q = raid.q;
+            raid.q = null;
+            document.querySelectorAll('#raidChoices .tower-choice').forEach(btn => { btn.disabled = true; });
+            const hero = raid.team[raid.hero];
+            const atkMul = hasRaidCombo('attack') ? 1 + RAID.comboAttack : 1;
+            const lines = [];
+
+            if (ok) {
+                raid.correct++;
+                raid.streak++;
+                const dmg = Math.round(hero.atk * (hero.id === 'ninja' ? RAID.ninjaDmg : 1) * atkMul);
+                raid.boss -= dmg;
+                lines.push(`⭕ ${hero.name}의 공격! ${dmg} 피해`);
+                raidLog(`⭕ ${hero.name} 정답 (${q.text.replace(/\n/g, ' ')} → ${q.reveal}) · 공격 ${dmg}`);
+                playFx(hero.fx, 'raidBoss', { shake: true });
+                if (raid.streak % RAID.jointEvery === 0) {
+                    const revived = [];
+                    raid.team.forEach(h => {
+                        if (h.hp <= 0) { h.hp = Math.max(1, Math.round(h.max * RAID.reviveRatio)); revived.push(h.name); }
+                    });
+                    if (hasRaidCombo('heal')) raid.team.forEach(h => { if (h.hp > 0) h.hp = Math.min(h.max, h.hp + Math.round(h.max * RAID.comboHeal)); });
+                    const joint = Math.round(raid.team.filter(h => h.hp > 0).reduce((sum, h) => sum + h.atk, 0) * RAID.jointMult * atkMul);
+                    raid.boss -= joint;
+                    const extra = (revived.length ? ` · ${revived.join(', ')} 다시 일어남!` : '') + (hasRaidCombo('heal') ? ' · 모두 체력 회복' : '');
+                    lines.push(`🌟 ${RAID.jointEvery}연속 정답! 합동 필살기 ${joint} 피해${extra}`);
+                    raidLog(`🌟 합동 필살기 ${joint}${extra}`);
+                    setTimeout(() => { if (raid) playFx('ult_' + hero.id, 'raidBoss', { big: true, shake: true }); }, 450);
+                }
+            } else {
+                raid.wrong++;
+                raid.streak = 0;
+                raid.countdown--;   // 틀리면 마왕이 한 걸음 더 빨리 옴
+                noteTowerProblem(q);   // 노력의 전당 복습 문제로 저장
+                lines.push(`${message || '❌ 틀렸어요!'} 정답: ${q.reveal}`);
+                raidLog(`${message || '❌'} ${hero.name} (${q.text.replace(/\n/g, ' ')} → 정답 ${q.reveal}) · 마왕이 더 빨리 다가옴`);
+            }
+
+            raid.boss = Math.max(0, raid.boss);
+            const phase = Math.min(2, Math.floor((1 - raid.boss / raid.S.hp) * 3));
+            if (raid.boss > 0 && phase > raid.phase) {
+                raid.phase = phase;
+                lines.push(`😡 마왕이 화났어요! 공격력 +${Math.round(RAID.phaseAtk * phase * 100)}%`);
+                raidLog(`😡 마왕 체력 ${3 - phase}줄 남음 · 공격력 +${Math.round(RAID.phaseAtk * phase * 100)}%`);
+            }
+
+            if (raid.boss <= 0) {
+                lines.push('🎉 마왕을 쓰러뜨렸어요!');
+                document.getElementById('raidFeedback').textContent = lines.join(' ');
+                renderRaidStage();
+                raidLater(() => finishRaid(true), 1600);
+                return;
+            }
+
+            raid.countdown--;
+            if (raid.countdown <= 0) raidBossAttack(ok, lines);
+            document.getElementById('raidFeedback').textContent = lines.join(' ');
+            renderRaidStage();
+            if (raid.team.every(h => h.hp <= 0)) {
+                raidLater(() => finishRaid(false), 2000);
+                return;
+            }
+            raidLater(raidNextTurn, ok ? 1400 : 2400);
+        }
+
+        function raidBossAttack(guarded, lines) {
+            raid.attacks++;
+            raid.countdown = RAID.attackEvery;
+            const big = raid.attacks % RAID.bigEvery === 0;
+            const atk = raid.S.atk * (1 + RAID.phaseAtk * raid.phase);
+            const raw = big ? atk * RAID.bigMult : atk;
+            const front = raidFrontIndex();
+            const targets = big ? raid.team.map((h, i) => i).filter(i => raid.team[i].hp > 0) : [front];
+            const hurtMul = hasRaidCombo('guard') ? 1 - RAID.comboGuard : 1;
+            const parts = [];
+            targets.forEach(i => {
+                const h = raid.team[i];
+                let d = Math.max(Math.round(raw * RAID.minDmgRatio), Math.round(raw - h.def));
+                const base = d;
+                if (big && guarded) d = Math.round(d * RAID.guardMult);
+                d = Math.round(d * hurtMul);
+                h.hp = Math.max(0, h.hp - d);
+                if (h.hp <= 0) raid.downs++;
+                parts.push(`${h.name} −${d}${h.hp <= 0 ? ' 💫' : ''}`);
+                raidLog(`${big ? raid.stage.special.name : '👹 마왕 공격'} → ${h.name}: 공격력 ${Math.round(raw)} − 방어력 ${h.def} = ${base}` +
+                    `${big && guarded ? ' → 막아서 1/4' : ''}${hurtMul < 1 ? ' → 기사단 −20%' : ''} = 피해 ${d}${h.hp <= 0 ? ' · 쓰러짐' : ` · 남은 체력 ${h.hp}`}`);
+                setTimeout(() => { if (raid) playFx(big ? raid.stage.special.fx : 'ms_strike', `raidHero${i}`, { shake: true }); }, 600);
+            });
+            if (big) lines.push(guarded ? `🛡️ ${raid.stage.special.name}을(를) 막았어요! (${parts.join(', ')})` : `💥 ${raid.stage.special.name}! (${parts.join(', ')})`);
+            else lines.push(`👹 마왕이 앞줄을 공격! (${parts.join(', ')})`);
+        }
+
+        function finishRaid(win, forfeit) {
+            if (!raid || !raid.running) return;
+            raid.running = false;
+            clearInterval(raid.timer);
+            raid.timer = null;
+            clearTimeout(raidNextTimer);
+            raidNextTimer = null;
+            const S = raid.S;
+            const data = getRaidData();
+            const dealt = Math.min(1, 1 - raid.boss / S.hp);
+            let runes = 0, coins = 0, first = 0;
+            if (raid.rewarded) {
+                runes = win ? S.runes : Math.floor(S.runes * RAID.lossShare * dealt);
+                coins = win ? S.coins : Math.floor(S.coins * RAID.lossShare * dealt);
+            }
+            if (win) {
+                if (!data.clears[raid.star - 1]) first = S.firstCoins;   // 별마다 처음 이길 때 한 번
+                data.clears[raid.star - 1]++;
+                secureSave('raidData', data);
+            }
+            if (coins + first) gameState.coins += coins + first;
+            if (runes) setRunes(getRunes() + runes);
+
+            if (win) {
+                const col = getCollection();
+                const c = col.counters;
+                const add = key => { c[key] = (Number(c[key]) || 0) + 1; };
+                add('raidWins');
+                if (raid.star >= 3) add('raidStar3');
+                if (raid.star >= 2 && raid.downs === 0) add('raidPerfect');
+                raid.combos.forEach(k => add('raid_' + k.id));
+                secureSave('collection', col);
+                checkTitles();
+            }
+
+            raidLog(win ? '🎉 승리!' : forfeit ? '🚪 중간에 나가서 패배로 처리' : '💀 모두 쓰러져 패배');
+            const rewardText = raid.rewarded || first
+                ? `🔷 룬 조각 ${runes}개 · 💰 금화 ${coins + first}개를 얻었어요!${first ? ` (첫 승리 보너스 ${first} 포함)` : ''}`
+                : '오늘 보상은 모두 받아서 이번 판은 연습이었어요.';
+            document.getElementById('raidResultTitle').textContent = win ? `🎉 ${raidBossName(raid.star)} 토벌 성공!` : '💀 토벌 실패…';
+            document.getElementById('raidResultInfo').textContent =
+                `맞힌 문제 ${raid.correct}개 · 틀린 문제 ${raid.wrong}개 · 마왕에게 준 피해 ${Math.round(dealt * 100)}%`;
+            document.getElementById('raidResultReward').textContent = rewardText;
+            document.getElementById('raidResultLog').innerHTML = raid.log.map(t => `<li>${t.replace(/[<>&]/g, '')}</li>`).join('');
+            showRaidScreen('raidResult');
+            if (win) playupgradeSound();
+            addBattleLog(`⚔️ 삼총사 토벌전 ★${raid.star} ${win ? '승리' : '패배'}! 🔷${runes} · 💰${coins + first} 획득`);
+            updateDisplay();
+            saveGameProgress();
+        }
+
+        // 화면을 내리면 토벌전도 멈춤. 돌아오면 같은 용사가 새 문제로 이어서 함
+        document.addEventListener('visibilitychange', () => {
+            if (!raid || !raid.running) return;
+            if (document.visibilityState === 'hidden') {
+                raid.away = true;
+                clearInterval(raid.timer);
+                raid.timer = null;
+                clearTimeout(raidNextTimer);
+                raidNextTimer = null;
+                return;
+            }
+            if (!raid.away) return;
+            raid.away = false;
+            if (raid.boss <= 0) { finishRaid(true); return; }
+            if (raid.team.every(h => h.hp <= 0)) { finishRaid(false); return; }
+            if (raid.q) raid.turn = raid.hero;   // 풀던 문제는 같은 용사가 새 문제로
+            raid.q = null;
+            document.getElementById('raidFeedback').textContent = '⏸️ 화면을 내려 둔 동안 멈춰 두었어요. 새 문제로 이어서 해요.';
+            raidNextTurn();
+        });
+
         // ===== 도감과 칭호 =====
         // 꾸미기 전용: 능력치에 영향이 없고, 시즌이 바뀌어도 지워지지 않게 따로 저장
         const TITLE_GRADES = {
@@ -4482,6 +5118,13 @@
                 ['firstEvolve', '첫 진화', 'rare', '펫 1마리 진화', () => PETS.some(pet => isPetEvolved(pet.id))],
                 ['allEvolve', '진화의 완성자', 'legend', '펫 4마리 모두 진화', () => PETS.every(pet => isPetEvolved(pet.id))],
                 ['collector', '도감 완성자', 'legend', '도감 전체 완성', (c, x, d) => collectionDone(d, c)]
+            ]],
+            ['토벌전', [
+                ['raidWin1', '삼총사의 첫 승리', 'common', '토벌전 첫 승리', (c) => c.raidWins >= 1],
+                ['raidWin10', '토벌대장', 'rare', '토벌전 10승', (c) => c.raidWins >= 10],
+                ['raidStar3', '각성 마왕 토벌자', 'epic', '★3 토벌전 승리', (c) => c.raidStar3 >= 1],
+                ['raidCombos', '완벽한 호흡', 'epic', '조합 보너스 4종으로 각각 승리', (c) => RAID.combos.every(k => c['raid_' + k.id] >= 1)],
+                ['raidPerfect', '한 명도 잃지 않은 자', 'rare', '아무도 쓰러지지 않고 ★2 이상 승리', (c) => c.raidPerfect >= 1, true]
             ]],
             ['숨은 칭호', [
                 ['comeback', '다시 일어선 자', 'rare', '게임오버 10번 후에도 계속 도전', (c) => c.gameOvers >= 10, true],
@@ -4851,7 +5494,7 @@
         const HALL_DAILY_RUNES = 3;      // 탑 10층 한 판(약 14개)의 1/5 수준
         const HALL_SEAL_NEED = 2;        // 서로 다른 날 2번 맞히면 봉인 완료
         const HALL_SEAL_COINS = 10;
-        const HALL_MODALS = ['shopModal', 'rankingModal', 'towerModal', 'hallModal', 'collectionModal', 'victoryModal', 'gameOverModal', 'battleReportModal'];
+        const HALL_MODALS = ['shopModal', 'rankingModal', 'towerModal', 'hallModal', 'collectionModal', 'victoryModal', 'gameOverModal', 'battleReportModal', 'raidModal'];
 
         function localDateKey() {
             const d = new Date();
@@ -5166,7 +5809,8 @@
             getRunes, loadWallet, saveWallet, getSkillLevel, getSkillLevelMultiplier, skillUpgradeCost, upgradeSkill, upgradePet,
             chooseTowerOption, chooseTowerPath, openTreasure,
             startProblemClock, noteWrongProblem, openHall, closeHall, startHall, submitHallAnswer,
-            initCollection, noteVictory, noteGameOver, openCollection, closeCollection, openTitlePicker, closeTitlePicker, getEquippedTitleName, evolvePet, runEvolvedPetAttack
+            initCollection, noteVictory, noteGameOver, openCollection, closeCollection, openTitlePicker, closeTitlePicker, getEquippedTitleName, evolvePet, runEvolvedPetAttack,
+            openRaid, closeRaid, backToRaidSetup, pickRaidHero, unpickRaidHero, setRaidStar, startRaid, submitRaidAnswer
         };
         })();
 
@@ -5182,7 +5826,8 @@
             getRunes, loadWallet, saveWallet, getSkillLevel, getSkillLevelMultiplier, skillUpgradeCost, upgradeSkill, upgradePet,
             chooseTowerOption, chooseTowerPath, openTreasure,
             startProblemClock, noteWrongProblem, openHall, closeHall, startHall, submitHallAnswer,
-            initCollection, noteVictory, noteGameOver, openCollection, closeCollection, openTitlePicker, closeTitlePicker, getEquippedTitleName, evolvePet, runEvolvedPetAttack
+            initCollection, noteVictory, noteGameOver, openCollection, closeCollection, openTitlePicker, closeTitlePicker, getEquippedTitleName, evolvePet, runEvolvedPetAttack,
+            openRaid, closeRaid, backToRaidSetup, pickRaidHero, unpickRaidHero, setRaidStar, startRaid, submitRaidAnswer
         } = GameContent;
 
         // 용사 캐릭터: 상점에서 구매 후 선택 (구매 기록은 게임오버 후에도 유지)
@@ -5314,7 +5959,8 @@
         const FX_PATH = 'images/fx/';
         const FX_TARGETS = {
             hero: '.player-avatar', villain: '.villain-avatar',
-            hallHero: '#hallHeroAvatar', hallMaster: '#hallMasterAvatar'
+            hallHero: '#hallHeroAvatar', hallMaster: '#hallMasterAvatar',
+            raidBoss: '#raidBossAvatar', raidHero0: '#raidHero0 .raid-avatar', raidHero1: '#raidHero1 .raid-avatar', raidHero2: '#raidHero2 .raid-avatar'
         };
         const SFX_PATH = 'sounds/';      // 이펙트별 전용 효과음 (이펙트와 같은 이름)
         const fxSounds = {};
@@ -7791,7 +8437,7 @@
         buildNumPads();
 
         // 실제 키보드로 입력하지 못하게 막음 (입력칸은 읽기 전용, 붙여넣기도 차단)
-        ['answerInput', 'towerAnswer'].forEach(id => {
+        ['answerInput', 'towerAnswer', 'raidAnswer'].forEach(id => {
             const input = document.getElementById(id);
             input.addEventListener('keydown', e => e.preventDefault());
             input.addEventListener('paste', e => e.preventDefault());
