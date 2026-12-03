@@ -2819,7 +2819,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.450 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.451 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -6543,8 +6543,9 @@
             try { localStorage.setItem(BGM_KEY, JSON.stringify({ on: bgm.on, vol: bgm.vol })); } catch (e) {}
         }
 
-        // 곡 파일은 -16 LUFS로 맞춰 둠. 50%면 효과음(약 -13 LUFS)보다 10dB쯤 작게 깔림
-        function bgmLevel() { return bgm.on ? Math.pow(bgm.vol / 100, 1.5) : 0; }
+        // 곡 파일은 -16 LUFS로 맞춰 둠. 전체를 0.5배(약 -6dB)로 줄여 50%면 효과음(약 -13 LUFS)보다 15dB쯤 작게 깔림
+        const BGM_MAX = 0.5;
+        function bgmLevel() { return bgm.on ? Math.pow(bgm.vol / 100, 1.5) * BGM_MAX : 0; }
 
         function bgmUnlock() {
             if (!bgm.ctx) {
@@ -6580,6 +6581,9 @@
         // 장면에 맞는 곡으로 바꿈 (title·battle·tower·hall·raid, ''는 끔)
         function setBgm(name) {
             bgm.want = name || '';
+            // 아직 소리 장치가 없으면 바로 만들어 봄: 인트로 영상이 소리와 함께 재생된 경우엔 터치 없이도 켜짐
+            // (타이틀 화면은 첫 터치에 바로 넘어가서, 터치를 기다리면 타이틀 곡을 못 들음)
+            if (!bgm.ctx && bgm.want) { bgmUnlock(); return; }
             bgmSync();
         }
 
