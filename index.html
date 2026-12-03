@@ -2363,18 +2363,19 @@
             background: linear-gradient(180deg, rgba(20, 10, 30, 0.55), rgba(20, 10, 30, 0.85)), #2b2110;
         }
         .raid-team { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; }
-        .raid-hero { width: 33%; max-width: 130px; text-align: center; transition: transform 0.2s, opacity 0.2s; }
+        .raid-hero { width: 33%; max-width: 150px; text-align: center; transition: transform 0.2s, opacity 0.2s; }
         .raid-hero.active { transform: translateY(-6px); }
         .raid-hero.active .raid-avatar img { border-color: #7ee0a0; box-shadow: 0 0 14px rgba(126, 224, 160, 0.8); }
         .raid-hero.down { opacity: 0.4; filter: grayscale(1); }
-        .raid-avatar { position: relative; width: 72px; height: 72px; margin: 0 auto 4px; }
+        .raid-avatar { position: relative; width: min(112px, 15vh); height: min(112px, 15vh); margin: 0 auto 4px; }
         .raid-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 2px solid #f0cf73; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); }
-        .raid-avatar.boss { width: 104px; height: 104px; }
+        .raid-avatar.boss { width: min(160px, 22vh); height: min(160px, 22vh); }
         .raid-avatar.boss img { border-color: #e2475b; box-shadow: 0 0 18px rgba(226, 71, 91, 0.7); }
         .raid-avatar.shake { animation: avatarShake 0.45s ease-in-out; }
         .raid-boss { width: 34%; max-width: 280px; text-align: center; }
-        .raid-hero-name { color: #fff; font-weight: 800; font-size: 0.8rem; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .raid-hp { color: #f3e6bf; font-size: 0.74rem; font-weight: 700; margin-top: 2px; }
+        .raid-hero-name { color: #fff; font-weight: 800; font-size: 0.9rem; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .raid-content.playing .tower-title { display: none; }
+        .raid-hp { color: #f3e6bf; font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
         .raid-boss-bar { position: relative; height: 14px; }
         .raid-boss-bar::after { content: ''; position: absolute; inset: 0; pointer-events: none;
             background: linear-gradient(90deg, transparent calc(33.3% - 1px), #1a0d10 calc(33.3% - 1px), #1a0d10 calc(33.3% + 1px), transparent calc(33.3% + 1px), transparent calc(66.6% - 1px), #1a0d10 calc(66.6% - 1px), #1a0d10 calc(66.6% + 1px), transparent calc(66.6% + 1px)); }
@@ -2397,8 +2398,9 @@
             .raid-hero-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (max-width: 560px) {
-            .raid-avatar { width: 54px; height: 54px; }
-            .raid-avatar.boss { width: 74px; height: 74px; }
+            .raid-avatar { width: 58px; height: 58px; }
+            .raid-avatar.boss { width: 84px; height: 84px; }
+            .raid-content.playing .raid-stage { margin-top: 34px; }
             .raid-slot { flex-direction: column; gap: 0; }
             .raid-slot:not(.empty) .raid-slot-pos { writing-mode: horizontal-tb; }
             .raid-star { min-width: 0; flex: 1; }
@@ -2720,7 +2722,7 @@
             </div>
         </div>
     </div>
-  <footer class="app-footer">Created by gamtudyssam using AI · 1.443 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
+  <footer class="app-footer">Created by gamtudyssam using AI · 1.444 · <a href="credits.html" target="_blank" rel="noopener" style="color:inherit">출처와 라이선스</a></footer>
 
   <div class="shop-modal" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="shop-content" onclick="event.stopPropagation()">
@@ -4665,6 +4667,7 @@
 
         function showRaidScreen(id) {
             RAID_SCREENS.forEach(x => { document.getElementById(x).style.display = x === id ? 'block' : 'none'; });
+            document.querySelector('.raid-content').classList.toggle('playing', id === 'raidPlay');   // 싸우는 동안은 제목을 숨겨 그림을 크게
         }
 
         function openRaid() {
